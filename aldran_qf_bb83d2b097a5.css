@@ -1,0 +1,50 @@
+/* 千风原（模组）：收着一行，点开是热帖和别的帖。颜色借大框的，跟着纪走；风势弱、断续、肃穆各换一点样子（不用循环动画） */
+.custom-styles .sz-net.qf{margin:14px 0 4px;border:1px solid color-mix(in srgb,var(--fm-acc,#c9a86a) 40%,transparent);border-radius:12px;background:color-mix(in srgb,var(--fm-bg2,#1c1a33) 88%,transparent);overflow:hidden}
+.custom-styles .sz-net.qf>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:9px 14px;cursor:pointer;user-select:none}
+.custom-styles .sz-net.qf>summary::-webkit-details-marker{display:none}
+.custom-styles .sz-net.qf>summary::after,.custom-styles .sz-net.qf>summary::before{content:none!important;display:none!important}
+.custom-styles .sz-net.qf .sn-n{flex:none;font-weight:700;letter-spacing:.12em;color:var(--fm-acc2,#f0d48c);font-size:.92em;padding-left:22px;position:relative}
+.custom-styles .sz-net.qf .sn-n::before{content:"";position:absolute;left:0;top:50%;width:15px;height:15px;margin-top:-8px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 8c5-3 10 3 15 0M3 13c6-3 11 3 18 0M5 18c4-2 8 2 12 0' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 8c5-3 10 3 15 0M3 13c6-3 11 3 18 0M5 18c4-2 8 2 12 0' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.custom-styles .sz-net.qf .sn-d{flex:none;font-size:.78em;opacity:.6}
+.custom-styles .sz-net.qf .sn-h{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.88em;opacity:.88}
+.custom-styles .sz-net.qf .sn-h:not(:empty)::before{content:"热";font-size:.72em;font-weight:700;margin-right:7px;padding:0 5px;border-radius:4px;color:#2a1608;background:var(--fm-acc2,#f0d48c)}
+.custom-styles .sz-net.qf .sn-o{flex:none;font-size:.78em;opacity:.65}
+.custom-styles .sz-net.qf .sn-o::after{content:" ▾"}
+.custom-styles .sz-net.qf[open] .sn-o{font-size:0}
+.custom-styles .sz-net.qf[open] .sn-o::after{content:"收起 ▴";font-size:.78rem}
+.custom-styles .sz-net.qf[open] .sn-h{visibility:hidden}
+.custom-styles .sz-net.qf .sn-b{display:flex;flex-direction:column;gap:8px;padding:2px 12px 12px}
+.custom-styles .qf-head{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.76em;opacity:.7;padding:0 2px 2px}
+.custom-styles .qf-head .qw{margin-left:auto}
+.custom-styles .qf-roster{font-size:.76em;opacity:.65;padding:0 2px}
+.custom-styles .qf-roster b{font-weight:600;margin-right:8px}
+.custom-styles .qf-hot,.custom-styles .qf-post{display:flex;flex-direction:column;gap:3px;padding:9px 12px;border-radius:9px;background:color-mix(in srgb,var(--fm-bg2,#1c1a33) 70%,#000 30%);border-left:2px solid color-mix(in srgb,var(--fm-acc,#c9a86a) 60%,transparent)}
+.custom-styles .qf-hot{border-left-color:var(--fm-acc2,#f0d48c);background:color-mix(in srgb,var(--fm-acc,#c9a86a) 9%,color-mix(in srgb,var(--fm-bg2,#1c1a33) 70%,#000 30%))}
+.custom-styles .qh-h,.custom-styles .qp-h{display:flex;align-items:center;gap:8px;font-size:.78em}
+.custom-styles .qh-no{font-weight:700;color:var(--fm-acc2,#f0d48c);opacity:.85}
+.custom-styles .qh-w,.custom-styles .qp-w{font-weight:600;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--fm-acc,#c9a86a) 18%,transparent);color:var(--fm-acc2,#f0d48c)}
+.custom-styles .qh-who,.custom-styles .qp-who{font-weight:400;opacity:.7}
+.custom-styles .qh-heat,.custom-styles .qp-re{margin-left:auto;font-style:normal;opacity:.6}
+.custom-styles .qh-heat::before{content:"热度 "}
+.custom-styles .qp-re:not(:empty)::before{content:"回 "}
+.custom-styles .qh-t,.custom-styles .qp-t{font-size:.95em;margin-top:2px}
+.custom-styles .qp-x{font-size:.88em;opacity:.85;line-height:1.6}
+.custom-styles .qh-r{margin:2px 0 0;padding:0 0 0 10px;border-left:1px dashed color-mix(in srgb,var(--fm-acc,#c9a86a) 35%,transparent);display:flex;flex-direction:column;gap:2px}
+.custom-styles .qh-r:not(:has(.qr)){display:none}
+.custom-styles .qh-r .qr{display:block;font-size:.86em;line-height:1.55;opacity:.9}
+.custom-styles .qh-r .qr b{font-weight:600;color:var(--fm-acc2,#f0d48c);margin-right:6px;opacity:.85}
+.custom-styles .qh-r .qc{font-style:normal;margin-right:4px;opacity:.6}
+/* ID（名字）：括号里的名字只给玩家看，世上的人只看得见 ID */
+.custom-styles .sz-net.qf em.qi{font-style:normal;font-size:.74em;font-weight:500;padding:0 6px;margin-left:5px;border-radius:4px;border:1px dashed color-mix(in srgb,var(--fm-acc2,#f0d48c) 55%,transparent);color:var(--fm-acc2,#f0d48c);opacity:.8;vertical-align:1px}
+.custom-styles .sz-net.qf em.qi:empty{display:none}
+.custom-styles .sz-net.qf em.qi::before{content:"是 "}
+.custom-styles .qf-hot+.qf-post{margin-top:6px}
+.custom-styles .qf-hot+.qf-post::before{content:"别的帖";display:block;font-size:.72em;letter-spacing:.2em;opacity:.5;margin:-2px 0 4px}
+/* 风势弱、断续：字发虚、边断开；肃穆：整栏暗下去，金色退成灰 */
+.custom-styles .sz-net.qf:has(.qf-head[data-wind="弱"]) .sn-b{filter:saturate(.7)}
+.custom-styles .sz-net.qf:has(.qf-head[data-wind="断续"]){border-style:dashed}
+.custom-styles .sz-net.qf:has(.qf-head[data-wind="断续"]) :is(.qp-x,.qh-r .qr){opacity:.62;letter-spacing:.06em;text-shadow:1px 0 0 color-mix(in srgb,currentColor 30%,transparent),-1px 0 0 color-mix(in srgb,currentColor 20%,transparent)}
+.custom-styles .sz-net.qf:has(.qf-head[data-mood="肃穆"]){--fm-acc2:#cfd3dc;--fm-acc:#8c93a3;background:color-mix(in srgb,#0e1016 92%,transparent)}
+.custom-styles .sz-net.qf:has(.qf-head[data-mood="肃穆"]) .sn-h::before{content:"念";background:#cfd3dc}
+/* 扩展页只装着千风原、被搬空了，页签藏起来 */
+.custom-styles .rili-markdown-renderer:has(.sz-net.qf):not(:has(.p-mod .sz-mods)) .sz-tab.t-mod{display:none!important}
