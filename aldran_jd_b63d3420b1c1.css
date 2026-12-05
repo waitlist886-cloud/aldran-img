@@ -1,0 +1,108 @@
+/* 相遇日记（模组）：一本羊皮纸的日记，题头一张横幅；人一条一条照好感排，势力一枚一枚态度蜡封。颜色借大框的，跟着纪走 */
+.custom-styles .jd-book.jd-book{--jd-ink:#33261a;--jd-ink2:#6e5b3e;--jd-line:rgba(110,91,62,.26);position:relative;display:flex;flex-direction:column;margin:16px 0 8px;padding:0 0 10px;border-radius:12px;overflow:hidden;color:var(--jd-ink);counter-reset:jdp jdf;
+  background:radial-gradient(ellipse at 12% 0%,rgba(255,255,255,.55),transparent 55%),radial-gradient(ellipse at 100% 100%,rgba(150,110,60,.18),transparent 60%),linear-gradient(180deg,#f4ecd6,#e7d9b6);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--fm-acc,#c9a86a) 50%,transparent),inset 0 0 0 5px rgba(255,250,235,.35),inset 0 0 40px rgba(120,85,40,.16),0 10px 26px rgba(0,0,0,.38)}
+.custom-styles .jd-book.jd-book .jd-head{order:0;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:104px;padding:16px 22px 13px;color:#fff6e0;
+  background:linear-gradient(90deg,rgba(22,14,6,.88) 0%,rgba(22,14,6,.58) 36%,rgba(22,14,6,0) 72%),linear-gradient(0deg,rgba(22,14,6,.5) 0%,transparent 45%),url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@64af34f19824e0116db0737368ad0064f3f02a59/jd_banner.webp") center 50%/cover no-repeat;
+  border-bottom:1px solid color-mix(in srgb,var(--fm-acc,#c9a86a) 55%,transparent)}
+.custom-styles .jd-book.jd-book .jd-t{font-family:var(--fm-serif,serif);font-size:1.45em;font-weight:700;letter-spacing:.22em;text-shadow:0 1px 8px rgba(0,0,0,.7),0 0 16px rgba(240,200,120,.35)}
+.custom-styles .jd-book.jd-book .jd-s{margin-top:3px;font-size:.78em;letter-spacing:.08em;opacity:.85;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.custom-styles .jd-book.jd-book .jd-cnt{position:absolute;top:12px;right:14px;padding:2px 11px;border-radius:999px;font-style:normal;font-size:.74em;letter-spacing:.06em;color:#fff3d6;background:rgba(22,14,6,.55);border:1px solid rgba(255,235,190,.3);backdrop-filter:blur(2px)}
+.custom-styles .jd-book.jd-book .jd-cnt::before{content:"人物 " counter(jdp) "　势力 " counter(jdf)}
+/* 两道小标题：人物（玉石小像）、势力（小旗）；哪一样没有就不出 */
+.custom-styles .jd-book.jd-book .jd-h{display:flex;align-items:center;gap:8px;margin:14px 18px 4px;font-style:normal;font-size:.8em;font-weight:800;letter-spacing:.24em;color:#7a5a2a}
+.custom-styles .jd-book.jd-book .jd-h::before{content:"";flex:none;width:22px;height:22px;background:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@64af34f19824e0116db0737368ad0064f3f02a59/jd_icons.webp") 63.6364% 0/1200% 100% no-repeat}
+.custom-styles .jd-book.jd-book .jd-hf::before{background-position:72.7273% 0}
+.custom-styles .jd-book.jd-book .jd-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(122,90,42,.45),transparent)}
+.custom-styles .jd-book.jd-book .jd-hp{order:1}
+.custom-styles .jd-book.jd-book .jd-hf{order:30}
+.custom-styles .jd-book.jd-book:not(:has(.jd-p,.jd-x)) .jd-hp,.custom-styles .jd-book.jd-book:not(:has(.jd-f)) .jd-hf{display:none}
+/* 一个人一条：左边头像（借本体的立绘表，没有立绘垫名字头一个字），名字和好感，身份，现状（罗盘），因果（红线） */
+.custom-styles .jd-book.jd-book .jg-w.jd-p,.custom-styles .jd-book.jd-book .jd-x{counter-increment:jdp}
+.custom-styles .jd-book.jd-book .jd-f{counter-increment:jdf}
+.custom-styles .jd-book.jd-book .jg-w.jd-p{--jd-tier:#a3916c;display:grid;grid-template-columns:46px minmax(0,1fr) auto;grid-template-rows:auto;column-gap:12px;row-gap:2px;align-items:center;align-content:start;min-width:0;margin:0 14px;padding:10px 6px 11px;border-bottom:1px dashed var(--jd-line)}
+.custom-styles .jd-book.jd-book .jd-av{grid-column:1;grid-row:1 / span 4;align-self:start;position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;font-style:normal;font-family:var(--fm-serif,serif);font-size:19px;font-weight:700;color:#5a4424;
+  background:var(--face, none) 0 0/var(--fsz, 300% 300%) no-repeat,radial-gradient(circle at 50% 32%,#fff7e4,#d9c49b);box-shadow:0 0 0 2px #fff8e8,0 0 0 4px var(--jd-tier),0 3px 8px rgba(60,40,10,.35)}
+.custom-styles .jd-book.jd-book .jd-av::before{content:attr(data-i);display:var(--init, block)}
+.custom-styles .jd-book.jd-book .jg-w.jd-p b.jd-n{grid-column:2;grid-row:1;display:block;min-width:0;margin:0;font-family:var(--fm-serif,serif);font-size:15px!important;font-weight:700!important;line-height:1.4;color:var(--jd-ink)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.03em;align-self:center}
+.custom-styles .jd-book.jd-book .jd-bond{grid-column:3;grid-row:1;justify-self:end;display:inline-flex;align-items:center;gap:5px;padding:2px 10px 2px 4px;border-radius:999px;font-size:.74em;font-weight:600;line-height:1.35;color:#fff;background:var(--jd-tier);box-shadow:0 1px 3px rgba(60,40,10,.3);white-space:nowrap}
+.custom-styles .jd-book.jd-book .jd-bond::before{content:"";flex:none;width:17px;height:17px;background:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@64af34f19824e0116db0737368ad0064f3f02a59/jd_icons.webp") 81.8182% 0/1200% 100% no-repeat;filter:drop-shadow(0 0 2px rgba(255,255,255,.6))}
+.custom-styles .jd-book.jd-book .jd-bond em{font-style:normal;font-weight:800;margin-right:1px}
+.custom-styles .jd-book.jd-book .jg-w.jd-p small.jd-id{grid-column:2 / span 2;grid-row:2;display:block;margin:0;font-size:12px!important;color:var(--jd-ink2)!important;letter-spacing:.02em;white-space:normal}
+.custom-styles .jd-book.jd-book .jd-now,.custom-styles .jd-book.jd-book .jd-why{grid-column:2 / span 2;position:relative;display:block;padding-left:21px;font-size:.84em;line-height:1.6;color:var(--jd-ink)}
+.custom-styles .jd-book.jd-book .jd-now::before,.custom-styles .jd-book.jd-book .jd-why::before{content:"";position:absolute;left:0;top:.18em;width:16px;height:16px;background:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@64af34f19824e0116db0737368ad0064f3f02a59/jd_icons.webp") 90.9091% 0/1200% 100% no-repeat}
+.custom-styles .jd-book.jd-book .jd-why::before{background-position:100.0000% 0}
+.custom-styles .jd-book.jd-book .jd-why{color:#7a3424;font-style:italic}
+.custom-styles .jd-book.jd-book .jd-why:empty,.custom-styles .jd-book.jd-book .jd-now:empty{display:none}
+.custom-styles .jd-book.jd-book .jg-w.jd-p .jd-now{grid-row:3}
+.custom-styles .jd-book.jd-book .jg-w.jd-p .jd-why{grid-row:4}
+/* 照好感排：深的在前（order 2 到 16） */
+.custom-styles .jd-book.jd-book .jg-w.jd-p:is([data-lv="1"],[data-lv="2"],[data-lv="3"]){--jd-tier:#a3916c}
+.custom-styles .jd-book.jd-book .jg-w.jd-p:is([data-lv="4"],[data-lv="5"],[data-lv="6"]){--jd-tier:#4f86c8}
+.custom-styles .jd-book.jd-book .jg-w.jd-p:is([data-lv="7"],[data-lv="8"]){--jd-tier:#3a9a73}
+.custom-styles .jd-book.jd-book .jg-w.jd-p:is([data-lv="9"],[data-lv="10"],[data-lv="11"],[data-lv="12"]){--jd-tier:#cc5778}
+.custom-styles .jd-book.jd-book .jg-w.jd-p:is([data-lv="13"],[data-lv="14"],[data-lv="15"]){--jd-tier:#c99325}
+.custom-styles .jd-book.jd-book .jg-w.jd-p[data-lv="1"]{order:16}
+.custom-styles .jd-book.jd-book .jg-w.jd-p[data-lv="2"]{order:15}
+.custom-styles .jd-book.jd-book .jg-w.jd-p[data-lv="3"]{order:14}
+.custom-styles .jd-book.jd-book .jg-w.jd-p[data-lv="4"]{order:13}
+.custom-styles .jd-book.jd-book .jg-w.jd-p[data-lv="5"]{order:12}
+.custom-styles .jd-book.jd-book .jg-w.jd-p[data-lv="6"]{order:11}
+.custom-styles .jd-book.jd-book .jg-w.jd-p[data-lv="7"]{order:10}
+.custom-styles .jd-book.jd-book .jg-w.jd-p[data-lv="8"]{order:9}
+.custom-styles .jd-book.jd-book .jg-w.jd-p[data-lv="9"]{order:8}
+.custom-styles .jd-book.jd-book .jg-w.jd-p[data-lv="10"]{order:7}
+.custom-styles .jd-book.jd-book .jg-w.jd-p[data-lv="11"]{order:6}
+.custom-styles .jd-book.jd-book .jg-w.jd-p[data-lv="12"]{order:5}
+.custom-styles .jd-book.jd-book .jg-w.jd-p[data-lv="13"]{order:4}
+.custom-styles .jd-book.jd-book .jg-w.jd-p[data-lv="14"]{order:3}
+.custom-styles .jd-book.jd-book .jg-w.jd-p[data-lv="15"]{order:2}
+/* 走了的、下落不明的 */
+.custom-styles .jd-book.jd-book .jg-w.jd-p:is([data-st="已故"],[data-st="阵亡"],[data-st="去世"],[data-st="长眠"]){--jd-tier:#7d7468;opacity:.78}
+.custom-styles .jd-book.jd-book .jg-w.jd-p:is([data-st="已故"],[data-st="阵亡"],[data-st="去世"],[data-st="长眠"]) .jd-av{filter:grayscale(1) sepia(.25)}
+.custom-styles .jd-book.jd-book .jg-w.jd-p:is([data-st="已故"],[data-st="阵亡"],[data-st="去世"],[data-st="长眠"]) b.jd-n::after{content:" †";color:#7d7468}
+.custom-styles .jd-book.jd-book .jg-w.jd-p:is([data-st="下落不明"],[data-st="失踪"],[data-st="失联"]) .jd-av{filter:saturate(.35) brightness(.92)}
+.custom-styles .jd-book.jd-book .jg-w.jd-p:not([data-st=""]) .jd-now{color:#7d4a2a;font-weight:600}
+/* 认不出的那一行 */
+.custom-styles .jd-book.jd-book .jd-x{order:17;display:block;margin:0 14px;padding:9px 6px;border-bottom:1px dashed var(--jd-line)}
+.custom-styles .jd-book.jd-book .jd-x b.jd-n{display:block;font-family:var(--fm-serif,serif);font-weight:700;color:var(--jd-ink)}
+.custom-styles .jd-book.jd-book .jd-x .jd-now{padding-left:0}
+.custom-styles .jd-book.jd-book .jd-x .jd-now::before{content:none}
+/* 一个势力一条：左边态度蜡封，名字和态度，身份、功勋债务、因果 */
+.custom-styles .jd-book.jd-book .jd-f{--jd-att:#7f8590;display:grid;grid-template-columns:42px minmax(0,1fr) auto;column-gap:12px;row-gap:2px;align-items:center;align-content:start;margin:0 14px;padding:10px 6px 11px;border-bottom:1px dashed var(--jd-line)}
+.custom-styles .jd-book.jd-book .jd-seal{grid-column:1;grid-row:1 / span 4;align-self:start;width:42px;height:42px;background:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@64af34f19824e0116db0737368ad0064f3f02a59/jd_icons.webp") 0 0/1200% 100% no-repeat;filter:drop-shadow(0 2px 3px rgba(60,40,10,.35))}
+.custom-styles .jd-book.jd-book .jd-f b.jd-n{grid-column:2;grid-row:1;min-width:0;font-family:var(--fm-serif,serif);font-weight:700;font-size:1.02em;color:var(--jd-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.custom-styles .jd-book.jd-book .jd-att{grid-column:3;grid-row:1;justify-self:end;padding:2px 11px;border-radius:999px;font-size:.74em;font-weight:700;letter-spacing:.12em;color:#fff;background:var(--jd-att);box-shadow:0 1px 3px rgba(60,40,10,.3)}
+.custom-styles .jd-book.jd-book .jd-f small.jd-id{grid-column:2 / span 2;grid-row:2;font-size:.78em;color:var(--jd-ink2)}
+.custom-styles .jd-book.jd-book .jd-f .jd-now{grid-row:3}
+.custom-styles .jd-book.jd-book .jd-f .jd-why{grid-row:4}
+.custom-styles .jd-book.jd-book .jd-f[data-a="盟友"]{--jd-att:#c18d16;order:31}
+.custom-styles .jd-book.jd-book .jd-f[data-a="盟友"] .jd-seal{background-position:54.5455% 0}
+.custom-styles .jd-book.jd-book .jd-f[data-a="尊敬"]{--jd-att:#8650bd;order:32}
+.custom-styles .jd-book.jd-book .jd-f[data-a="尊敬"] .jd-seal{background-position:45.4545% 0}
+.custom-styles .jd-book.jd-book .jd-f[data-a="友善"]{--jd-att:#47963c;order:33}
+.custom-styles .jd-book.jd-book .jd-f[data-a="友善"] .jd-seal{background-position:36.3636% 0}
+.custom-styles .jd-book.jd-book .jd-f[data-a="认可"]{--jd-att:#3a7fc2;order:34}
+.custom-styles .jd-book.jd-book .jd-f[data-a="认可"] .jd-seal{background-position:27.2727% 0}
+.custom-styles .jd-book.jd-book .jd-f[data-a="中立"]{--jd-att:#7f8590;order:35}
+.custom-styles .jd-book.jd-book .jd-f[data-a="中立"] .jd-seal{background-position:18.1818% 0}
+.custom-styles .jd-book.jd-book .jd-f[data-a="警戒"]{--jd-att:#cf7522;order:36}
+.custom-styles .jd-book.jd-book .jd-f[data-a="警戒"] .jd-seal{background-position:9.0909% 0}
+.custom-styles .jd-book.jd-book .jd-f[data-a="敌对"]{--jd-att:#ad3129;order:37}
+.custom-styles .jd-book.jd-book .jd-f[data-a="敌对"] .jd-seal{background-position:0.0000% 0}
+/* 放在同行页：在场的人在上头，日记排在底下 */
+.custom-styles .p-party .sz-pane-body:has(> .jd-book){display:flex;flex-direction:column}
+.custom-styles .p-party .sz-pane-body:has(> .jd-book) > *{flex-shrink:0}
+.custom-styles .p-party .sz-pane-body > .jd-book{order:99;margin-top:20px}
+/* 扩展页被搬空了，页签藏起来 */
+.custom-styles .rili-markdown-renderer:has(.jd-book):not(:has(.p-mod .sz-mods)) .sz-tab.t-mod{display:none!important}
+/* 手机：横幅换小图，头像小一号 */
+@media (max-width:640px){
+.custom-styles .jd-book.jd-book .jd-head{min-height:84px;padding:12px 16px 10px;background-image:linear-gradient(90deg,rgba(22,14,6,.88) 0%,rgba(22,14,6,.55) 45%,rgba(22,14,6,0) 80%),linear-gradient(0deg,rgba(22,14,6,.5) 0%,transparent 45%),url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@64af34f19824e0116db0737368ad0064f3f02a59/jd_banner_m.webp")}
+.custom-styles .jd-book.jd-book .jd-t{font-size:1.25em}
+.custom-styles .jd-book.jd-book .jg-w.jd-p{grid-template-columns:40px minmax(0,1fr) auto;column-gap:10px;margin:0 10px}
+.custom-styles .jd-book.jd-book .jd-av{width:40px;height:40px;font-size:16px}
+.custom-styles .jd-book.jd-book .jd-f{grid-template-columns:36px minmax(0,1fr) auto;margin:0 10px}
+.custom-styles .jd-book.jd-book .jd-seal{width:36px;height:36px}
+.custom-styles .jd-book.jd-book .jd-h{margin:12px 12px 4px}
+}
