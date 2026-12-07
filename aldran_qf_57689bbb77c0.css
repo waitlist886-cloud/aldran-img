@@ -1,0 +1,194 @@
+/* 千风原（模组）：收着一行，点开是热帖和别的帖。颜色借大框的，跟着纪走；风势弱、断续、肃穆各换一点样子（不用循环动画） */
+.custom-styles .sz-net.qf{margin:14px 0 4px;border:1px solid color-mix(in srgb,var(--fm-acc,#c9a86a) 40%,transparent);border-radius:12px;background:color-mix(in srgb,var(--fm-bg2,#1c1a33) 88%,transparent);overflow:hidden}
+.custom-styles .sz-net.qf>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:9px 14px;cursor:pointer;user-select:none}
+.custom-styles .sz-net.qf>summary::-webkit-details-marker{display:none}
+.custom-styles .sz-net.qf>summary::after,.custom-styles .sz-net.qf>summary::before{content:none!important;display:none!important}
+.custom-styles .sz-net.qf .sn-n{flex:none;font-weight:700;letter-spacing:.12em;color:var(--fm-acc2,#f0d48c);font-size:.92em;padding-left:22px;position:relative}
+.custom-styles .sz-net.qf .sn-n::before{content:"";position:absolute;left:0;top:50%;width:15px;height:15px;margin-top:-8px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 8c5-3 10 3 15 0M3 13c6-3 11 3 18 0M5 18c4-2 8 2 12 0' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 8c5-3 10 3 15 0M3 13c6-3 11 3 18 0M5 18c4-2 8 2 12 0' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.custom-styles .sz-net.qf .sn-d{flex:none;font-size:.78em;opacity:.6}
+.custom-styles .sz-net.qf .sn-h{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.88em;opacity:.88}
+.custom-styles .sz-net.qf .sn-h:not(:empty)::before{content:"热";font-size:.72em;font-weight:700;margin-right:7px;padding:0 5px;border-radius:4px;color:#2a1608;background:var(--fm-acc2,#f0d48c)}
+.custom-styles .sz-net.qf .sn-o{flex:none;font-size:.78em;opacity:.65}
+.custom-styles .sz-net.qf .sn-o::after{content:" ▾"}
+.custom-styles .sz-net.qf[open] .sn-o{font-size:0}
+.custom-styles .sz-net.qf[open] .sn-o::after{content:"收起 ▴";font-size:.78rem}
+.custom-styles .sz-net.qf[open] .sn-h{visibility:hidden}
+.custom-styles .sz-net.qf .sn-b{display:flex;flex-direction:column;gap:8px;padding:2px 12px 12px}
+.custom-styles .qf-head{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.76em;opacity:.7;padding:0 2px 2px}
+.custom-styles .qf-head .qw{margin-left:auto}
+.custom-styles .qf-roster{font-size:.76em;opacity:.65;padding:0 2px}
+.custom-styles .qf-roster b{font-weight:600;margin-right:8px}
+.custom-styles .qf-hot,.custom-styles .qf-post{display:flex;flex-direction:column;gap:3px;padding:9px 12px;border-radius:9px;background:color-mix(in srgb,var(--fm-bg2,#1c1a33) 70%,#000 30%);border-left:2px solid color-mix(in srgb,var(--fm-acc,#c9a86a) 60%,transparent)}
+.custom-styles .qf-hot{border-left-color:var(--fm-acc2,#f0d48c);background:color-mix(in srgb,var(--fm-acc,#c9a86a) 9%,color-mix(in srgb,var(--fm-bg2,#1c1a33) 70%,#000 30%))}
+.custom-styles .qh-h,.custom-styles .qp-h{display:flex;align-items:center;gap:8px;font-size:.78em}
+.custom-styles .qh-no{font-weight:700;color:var(--fm-acc2,#f0d48c);opacity:.85}
+.custom-styles .qh-w,.custom-styles .qp-w{font-weight:600;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--fm-acc,#c9a86a) 18%,transparent);color:var(--fm-acc2,#f0d48c)}
+.custom-styles .qh-who,.custom-styles .qp-who{font-weight:400;opacity:.7}
+.custom-styles .qh-heat,.custom-styles .qp-re{margin-left:auto;font-style:normal;opacity:.6}
+.custom-styles .qh-heat::before{content:"热度 "}
+.custom-styles .qp-re:not(:empty)::before{content:"回 "}
+.custom-styles .qh-t,.custom-styles .qp-t{font-size:.95em;margin-top:2px}
+.custom-styles .qp-x{font-size:.88em;opacity:.85;line-height:1.6}
+/* 12-05 一帖一帖点开看楼。summary 自己不画东西（本体 details:not([open])>summary 那条通用样式带 !important，生成时的等待动画挂在 summary 的伪元素上），
+   一律压回去；标题、正文、底下一排都在里头的 qf-sm 里 */
+.custom-styles .sz-net.qf details.qf-pd{display:block;margin:0;padding:0;border:0;background:none}
+.custom-styles .sz-net.qf details.qf-pd>summary{display:block!important;position:static!important;padding:0!important;margin:0!important;min-height:0!important;width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important;animation:none!important;font-size:inherit!important;letter-spacing:normal!important;color:inherit!important;text-align:left!important;cursor:pointer;list-style:none;user-select:none}
+.custom-styles .sz-net.qf details.qf-pd>summary::before,.custom-styles .sz-net.qf details.qf-pd>summary::after{content:none!important;display:none!important}
+.custom-styles .sz-net.qf details.qf-pd>summary::-webkit-details-marker{display:none}
+.custom-styles .sz-net.qf .qf-sm{display:flex;flex-direction:column;align-items:stretch;gap:3px}
+.custom-styles .sz-net.qf details.qf-pd>.qh-r{margin-top:9px}
+/* 底下一排：赞、踩、转、回，最右一枚看回复 */
+.custom-styles .sz-net.qf .qf-act{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:7px;font-size:.78em;line-height:1.4}
+.custom-styles .sz-net.qf .qf-act i{font-style:normal;display:inline-flex;align-items:center;gap:5px;font-weight:600;font-variant-numeric:tabular-nums}
+.custom-styles .sz-net.qf .qf-act i::before{content:"";flex:none;width:15px;height:15px;background:currentColor;-webkit-mask:var(--qic) center/contain no-repeat;mask:var(--qic) center/contain no-repeat}
+.custom-styles .sz-net.qf .qa-up{--qic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 9h4v12H2zM8 21V9.6l5.2-7c.9-1.1 2.7-.4 2.5 1L15 8h5.1c1.3 0 2.2 1.2 1.9 2.4l-2 8.1c-.3 1.4-1.5 2.5-3 2.5z' fill='black'/%3E%3C/svg%3E");color:#ff9a6e}
+.custom-styles .sz-net.qf .qa-dn{--qic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 9h4v12H2zM8 21V9.6l5.2-7c.9-1.1 2.7-.4 2.5 1L15 8h5.1c1.3 0 2.2 1.2 1.9 2.4l-2 8.1c-.3 1.4-1.5 2.5-3 2.5z' fill='black'/%3E%3C/svg%3E");color:#93a6cc}
+.custom-styles .sz-net.qf .qa-dn::before{transform:scaleY(-1)}
+.custom-styles .sz-net.qf .qa-rt{--qic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17 1l4 4-4 4V6H7a3 3 0 0 0-3 3v2H2V9a5 5 0 0 1 5-5h10zM7 23l-4-4 4-4v3h10a3 3 0 0 0 3-3v-2h2v2a5 5 0 0 1-5 5H7z' fill='black'/%3E%3C/svg%3E");color:#7fd6bd}
+.custom-styles .sz-net.qf .qa-cm{--qic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z' fill='black'/%3E%3C/svg%3E");color:var(--fm-acc2,#f0d48c);order:4}
+.custom-styles .sz-net.qf .qa-cm:empty{display:none}
+.custom-styles .sz-net.qf .qf-more{order:5;margin-left:auto;padding:2px 11px;border-radius:999px;font-size:.95em;color:var(--fm-acc2,#f0d48c);border:1px solid color-mix(in srgb,var(--fm-acc,#c9a86a) 50%,transparent);background:color-mix(in srgb,var(--fm-acc,#c9a86a) 12%,transparent);white-space:nowrap}
+.custom-styles .sz-net.qf .qf-more::before{content:"看回复 ▾"}
+.custom-styles .sz-net.qf details.qf-pd[open] .qf-more::before{content:"收起 ▴"}
+.custom-styles .sz-net.qf details.qf-pd>summary:hover .qf-more{background:color-mix(in srgb,var(--fm-acc,#c9a86a) 24%,transparent)}
+.custom-styles .sz-net.qf details.qf-pd:not(:has(.qr)) .qf-more{display:none}
+.custom-styles .sz-net.qf details.qf-pd:not(:has(.qr))>summary{cursor:default}
+/* 两块小标题 */
+.custom-styles .sz-net.qf .qf-sec{display:flex;align-items:center;gap:8px;margin:8px 2px -2px;font-size:.8em;font-weight:800;letter-spacing:.2em;color:var(--fm-acc2,#f0d48c)}
+.custom-styles .sz-net.qf .qf-sec::before{content:"";flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5c1.2 4.2 6.5 6.4 6.5 12.6A6.5 6.5 0 0 1 5.5 14c0-3.2 1.8-5.3 3-7.4.2 2.2 1.2 3.6 2.5 3.9-.3-3.3.1-6.3 1-9z' fill='black'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5c1.2 4.2 6.5 6.4 6.5 12.6A6.5 6.5 0 0 1 5.5 14c0-3.2 1.8-5.3 3-7.4.2 2.2 1.2 3.6 2.5 3.9-.3-3.3.1-6.3 1-9z' fill='black'/%3E%3C/svg%3E") center/contain no-repeat}
+.custom-styles .sz-net.qf .qf-sec.qs-hot{color:#ffa24d}
+.custom-styles .sz-net.qf .qf-sec.qs-new::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2.2a7.8 7.8 0 1 0 0 15.6 7.8 7.8 0 0 0 0-15.6zM11 6h2v5.6l3.8 2.2-1 1.7L11 12.8z' fill='black'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2.2a7.8 7.8 0 1 0 0 15.6 7.8 7.8 0 0 0 0-15.6zM11 6h2v5.6l3.8 2.2-1 1.7L11 12.8z' fill='black'/%3E%3C/svg%3E")}
+.custom-styles .sz-net.qf .qf-sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,currentColor 55%,transparent),transparent)}
+/* 热门名次 */
+.custom-styles .sz-net.qf .sn-b{counter-reset:qfr}
+.custom-styles .sz-net.qf .qf-hot{counter-increment:qfr}
+.custom-styles .sz-net.qf .qf-hot .qh-no::before{content:"热门 " counter(qfr);margin-right:7px;padding:1px 8px;border-radius:5px;background:linear-gradient(90deg,#ff6a3d,#ffb347);color:#2a1206;font-weight:800;letter-spacing:.06em}
+.custom-styles .sz-net.qf .qs-hot+.qf-hot .qh-no::before{box-shadow:0 0 10px rgba(255,120,60,.55)}
+/* 首字头像，颜色轮着换 */
+.custom-styles .sz-net.qf .qav{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;margin-right:-2px;border-radius:50%;font-style:normal;font-weight:800;font-size:.78em;line-height:1;color:#1d1830;background:hsl(var(--qh,38) 72% 74%);box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.custom-styles .sz-net.qf :nth-child(5n+2)>.qh-h .qav,.custom-styles .sz-net.qf :nth-child(5n+2)>.qp-h .qav,.custom-styles .sz-net.qf .qr:nth-child(5n+2) .qav{--qh:200}
+.custom-styles .sz-net.qf :nth-child(5n+3)>.qh-h .qav,.custom-styles .sz-net.qf :nth-child(5n+3)>.qp-h .qav,.custom-styles .sz-net.qf .qr:nth-child(5n+3) .qav{--qh:150}
+.custom-styles .sz-net.qf :nth-child(5n+4)>.qh-h .qav,.custom-styles .sz-net.qf :nth-child(5n+4)>.qp-h .qav,.custom-styles .sz-net.qf .qr:nth-child(5n+4) .qav{--qh:330}
+.custom-styles .sz-net.qf :nth-child(5n)>.qh-h .qav,.custom-styles .sz-net.qf :nth-child(5n)>.qp-h .qav,.custom-styles .sz-net.qf .qr:nth-child(5n) .qav{--qh:265}
+.custom-styles .sz-net.qf .qh-r .qav{width:19px;height:19px;font-size:.72em;margin-right:5px;vertical-align:-3px}
+.custom-styles .sz-net.qf :is(.qh-who,.qp-who){display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.custom-styles .sz-net.qf :is(.qh-who,.qp-who) .qav{margin-right:0}
+/* 12-07 括号里写了是谁的：头像大一号、带一圈金边；有立绘的是她的脸（表情图第一格），没有的是 ID 的头一个字。
+   本体的 .jg-w 是检定面板里“两边是谁”的那一格（两列的格子），这里叠类名压回去 */
+.custom-styles .sz-net.qf .qav.qav.jg-w{display:inline-grid;grid-template:none;column-gap:0;min-width:0;place-items:center;align-content:normal;text-align:center;animation:none;width:28px;height:28px;font-size:.8em;
+  background:var(--face,none) calc(var(--fx,0) * 50%) calc(var(--fy,0) * 50%)/var(--fsz,300% 300%) no-repeat,hsl(var(--qh,38) 72% 74%);
+  box-shadow:0 0 0 1.5px color-mix(in srgb,var(--fm-acc2,#f0d48c) 85%,transparent),0 2px 5px rgba(0,0,0,.35)}
+.custom-styles .sz-net.qf .qav s{display:var(--init,block);text-decoration:none}
+.custom-styles .sz-net.qf .qh-r .qav.qav.jg-w{width:26px;height:26px}
+/* 12-07 楼里头像单排一列，名字和话都在它右边对齐（原来头像夹在名字前头，话一折行就顶到头像底下，手机上尤其乱） */
+.custom-styles .sz-net.qf .qh-r .qr{--pt:0px;padding-left:34px;min-height:26px}
+.custom-styles .sz-net.qf .qh-r .qr+.qr{--pt:4px}
+.custom-styles .sz-net.qf .qh-r .qr>.qav{position:absolute;left:3px;top:calc(var(--pt) + 3px);margin:0;vertical-align:0}
+.custom-styles .sz-net.qf .qh-r .qr>.qav.qav.jg-w{left:0;top:calc(var(--pt) + 1px);margin:0}
+.custom-styles .sz-net.qf .qh-r .qr:has(>.jg-w){min-height:32px}
+.custom-styles .sz-net.qf .qh-r .qr.qlu{min-height:32px}
+.custom-styles .sz-net.qf .qh-r .qr.qlu::before{display:none}
+.custom-styles .sz-net.qf .qh-r .qr.qlu b::before{position:absolute;left:0;top:calc(var(--pt) + 1px);width:26px;height:26px}
+/* 标题一个颜色（能点开的那几帖本体会染成金色） */
+.custom-styles .sz-net.qf :is(.qh-t,.qp-t){color:#f4ecd8!important;font-weight:700}
+/* 璐璐薇那一楼：楼层号照常在右边，金羽挪到祂名字后头 */
+.custom-styles .sz-net.qf .qh-r .qr.qlu::after{content:counter(qfl) "楼";background:none;width:auto;height:auto;display:block}
+.custom-styles .sz-net.qf .qh-r .qr.qlu b::after{content:"";flex:none;width:13px;height:13px;margin-left:2px;background:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7a55ee12e9142083ecf052d3e5a17fd4bbff3cba/qf_seal.webp") center/contain no-repeat}
+/* 楼主、楼层号 */
+.custom-styles .sz-net.qf .qop{font-style:normal;font-size:.72em;font-weight:700;margin-left:5px;padding:0 5px;border-radius:4px;background:#e0574f;color:#fff;vertical-align:1px}
+.custom-styles .sz-net.qf .qh-r{counter-reset:qfl}
+.custom-styles .sz-net.qf .qh-r .qr{counter-increment:qfl;position:relative;padding-right:40px}
+.custom-styles .sz-net.qf .qh-r .qr::after{content:counter(qfl) "楼";position:absolute;right:0;top:3px;font-size:.78em;opacity:.42;font-variant-numeric:tabular-nums}
+.custom-styles .qh-r{margin:2px 0 0;padding:0 0 0 10px;border-left:1px dashed color-mix(in srgb,var(--fm-acc,#c9a86a) 35%,transparent);display:flex;flex-direction:column;gap:2px}
+.custom-styles .qh-r:not(:has(.qr)){display:none}
+.custom-styles .qh-r .qr{display:block;font-size:.86em;line-height:1.55;opacity:.9}
+.custom-styles .qh-r .qr+.qr{padding-top:4px;border-top:1px dotted color-mix(in srgb,var(--fm-acc,#c9a86a) 18%,transparent)}
+.custom-styles .qh-r .qr b{font-weight:600;color:var(--fm-acc2,#f0d48c);margin-right:6px;opacity:.85}
+.custom-styles .qh-r .qc{font-style:normal;margin-right:4px;opacity:.6}
+/* ID（名字）：括号里的名字只给玩家看，世上的人只看得见 ID */
+.custom-styles .sz-net.qf em.qi{font-style:normal;font-size:.74em;font-weight:500;padding:0 6px;margin-left:5px;border-radius:4px;border:1px dashed color-mix(in srgb,var(--fm-acc2,#f0d48c) 55%,transparent);color:var(--fm-acc2,#f0d48c);opacity:.8;vertical-align:1px}
+.custom-styles .sz-net.qf em.qi:empty{display:none}
+.custom-styles .sz-net.qf em.qi::before{content:"是 "}
+/* 风势弱、断续：字发虚、边断开；肃穆：整栏暗下去，金色退成灰 */
+.custom-styles .sz-net.qf:has(.qf-head[data-wind="弱"]) .sn-b{filter:saturate(.7)}
+.custom-styles .sz-net.qf:has(.qf-head[data-wind="断续"]){border-style:dashed}
+.custom-styles .sz-net.qf:has(.qf-head[data-wind="断续"]) :is(.qp-x,.qh-r .qr){opacity:.62;letter-spacing:.06em;text-shadow:1px 0 0 color-mix(in srgb,currentColor 30%,transparent),-1px 0 0 color-mix(in srgb,currentColor 20%,transparent)}
+.custom-styles .sz-net.qf:has(.qf-head[data-mood="肃穆"]){--fm-acc2:#cfd3dc;--fm-acc:#8c93a3;background:color-mix(in srgb,#0e1016 92%,transparent)}
+.custom-styles .sz-net.qf:has(.qf-head[data-mood="肃穆"]) .sn-h::before{content:"念";background:#cfd3dc}
+/* 扩展页只装着千风原、被搬空了，页签藏起来 */
+.custom-styles .rili-markdown-renderer:has(.sz-net.qf):not(:has(.p-mod .sz-mods)) .sz-tab.t-mod{display:none!important}
+
+/* ---------- 12-05 美术：横幅、徽记、羽叶、板块图标、风势、璐璐薇 ---------- */
+/* 收着那一行：徽记换成金色风羽印，右边垫一截千风原 */
+.custom-styles .sz-net.qf>summary{position:relative;background:linear-gradient(90deg,color-mix(in srgb,var(--fm-bg2,#1c1a33) 96%,transparent) 0%,color-mix(in srgb,var(--fm-bg2,#1c1a33) 90%,transparent) 48%,color-mix(in srgb,var(--fm-bg2,#1c1a33) 55%,transparent) 100%),url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7a55ee12e9142083ecf052d3e5a17fd4bbff3cba/qf_banner_m.webp") right 0 center/auto 230% no-repeat}
+.custom-styles .sz-net.qf .sn-n{padding-left:26px}
+.custom-styles .sz-net.qf .sn-n::before{width:21px;height:21px;margin-top:-11px;background:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7a55ee12e9142083ecf052d3e5a17fd4bbff3cba/qf_seal.webp") center/contain no-repeat;-webkit-mask:none;mask:none;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--fm-acc2,#f0d48c) 45%,transparent))}
+.custom-styles .sz-net.qf[open]>summary{background:color-mix(in srgb,var(--fm-bg2,#1c1a33) 96%,transparent)}
+/* 点开：头上一张千风原的横幅，开板的日子写在左边 */
+.custom-styles .sz-net.qf .sn-b{padding-top:0}
+.custom-styles .qf-head{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;align-content:end;gap:0 12px;min-height:122px;margin:0 -12px 4px;padding:14px 18px 12px;opacity:1;font-size:.8em;
+  background:linear-gradient(90deg,rgba(8,10,26,.82) 0%,rgba(8,10,26,.5) 34%,rgba(8,10,26,0) 62%),linear-gradient(0deg,color-mix(in srgb,var(--fm-bg2,#1c1a33) 92%,transparent) 0%,transparent 38%),url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7a55ee12e9142083ecf052d3e5a17fd4bbff3cba/qf_banner.webp") center 46%/cover no-repeat;
+  border-top:1px solid color-mix(in srgb,var(--fm-acc,#c9a86a) 30%,transparent)}
+.custom-styles .qf-head .qn{grid-column:1;grid-row:1;font-size:1.7em;font-weight:700;letter-spacing:.08em;color:#fff6dc;text-shadow:0 1px 8px rgba(0,0,0,.65),0 0 14px color-mix(in srgb,var(--fm-acc2,#f0d48c) 45%,transparent)}
+.custom-styles .qf-head .qd{grid-column:1;grid-row:2;opacity:.85;color:#eef2ff;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.custom-styles .qf-head .qw{position:absolute;top:10px;right:12px;margin:0;padding:2px 10px 2px 24px;border-radius:999px;color:#eef6ff;background:rgba(8,10,26,.55);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(2px)}
+.custom-styles .qf-head .qw::before{content:"";position:absolute;left:8px;top:50%;width:13px;height:13px;margin-top:-6.5px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 7c5-3 10 3 15 0M3 12c6-3 11 3 18 0M5 17c4-2 8 2 12 0' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 7c5-3 10 3 15 0M3 12c6-3 11 3 18 0M5 17c4-2 8 2 12 0' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.custom-styles .qf-head[data-wind="弱"] .qw::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12c5-3 10 3 16 0' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12c5-3 10 3 16 0' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");opacity:.7}
+.custom-styles .qf-head[data-wind="断续"] .qw::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9c5-3 10 3 16 0M4 15c5-3 10 3 16 0' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9c5-3 10 3 16 0M4 15c5-3 10 3 16 0' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");opacity:.55}
+.custom-styles .qf-head[data-wind="断续"]{filter:saturate(.55) brightness(.9)}
+.custom-styles .qf-head[data-mood="肃穆"]{background-image:linear-gradient(90deg,rgba(6,7,12,.84) 0%,rgba(6,7,12,.5) 36%,rgba(6,7,12,0) 64%),linear-gradient(0deg,rgba(14,16,22,.92) 0%,transparent 38%),url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7a55ee12e9142083ecf052d3e5a17fd4bbff3cba/qf_banner_mute.webp")}
+.custom-styles .qf-head[data-mood="肃穆"] .qn{color:#e9ecf2;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.custom-styles .sz-net.qf:has(.qf-head[data-mood="肃穆"])>summary{background-image:linear-gradient(90deg,rgba(14,16,22,.97) 0%,rgba(14,16,22,.9) 48%,rgba(14,16,22,.55) 100%),url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7a55ee12e9142083ecf052d3e5a17fd4bbff3cba/qf_banner_mute_m.webp")}
+/* 点开那一下，两根羽毛从横幅上掠过去（只播一回，播完不留层；风势断续、肃穆、减弱动画都不播） */
+.custom-styles .qf-head::before,.custom-styles .qf-head::after{content:"";position:absolute;pointer-events:none;width:64px;height:64px;left:-80px;top:18px;opacity:0;background:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7a55ee12e9142083ecf052d3e5a17fd4bbff3cba/qf_feather.webp") center/contain no-repeat}
+.custom-styles .qf-head::after{width:42px;height:42px;top:56px}
+@media (prefers-reduced-motion:no-preference){
+.custom-styles .sz-net.qf[open] .qf-head:not([data-mood="肃穆"]):not([data-wind="断续"])::before{animation:qf-gust 1.9s cubic-bezier(.3,.6,.4,1) .1s 1 backwards}
+.custom-styles .sz-net.qf[open] .qf-head:not([data-mood="肃穆"]):not([data-wind="断续"])::after{animation:qf-gust2 2.3s cubic-bezier(.3,.6,.4,1) .35s 1 backwards}
+}
+@keyframes qf-gust{0%{opacity:0;transform:translate(0,22px) rotate(-30deg)}18%{opacity:.95}100%{opacity:0;transform:translate(min(820px,92vw),-26px) rotate(25deg)}}
+@keyframes qf-gust2{0%{opacity:0;transform:translate(0,10px) rotate(10deg)}20%{opacity:.8}100%{opacity:0;transform:translate(min(700px,80vw),-40px) rotate(-30deg)}}
+/* 热帖：右上角一根淡淡的羽叶；热度前头三档风 */
+.custom-styles .qf-hot{position:relative;overflow:hidden}
+.custom-styles .qf-hot>*{position:relative}
+.custom-styles .qf-hot::before{content:"";position:absolute;right:-26px;top:-30px;width:150px;height:150px;background:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7a55ee12e9142083ecf052d3e5a17fd4bbff3cba/qf_feather.webp") center/contain no-repeat;opacity:.09;transform:rotate(24deg);pointer-events:none}
+.custom-styles .qh-heat{display:inline-flex;align-items:center;gap:3px}
+.custom-styles .qh-heat::after{content:"";order:-1;width:14px;height:14px;background:currentColor;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+.custom-styles .qh-heat[data-t="1"]::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12c5-3 10 3 16 0' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12c5-3 10 3 16 0' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.custom-styles .qh-heat[data-t="2"]::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9c5-3 10 3 16 0M4 15c5-3 10 3 16 0' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9c5-3 10 3 16 0M4 15c5-3 10 3 16 0' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.custom-styles .qh-heat[data-t="3"]::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 7c5-3 10 3 15 0M3 12c6-3 11 3 18 0M5 17c4-2 8 2 12 0' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 7c5-3 10 3 15 0M3 12c6-3 11 3 18 0M5 17c4-2 8 2 12 0' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.custom-styles .qh-heat[data-t="3"]{opacity:1;color:var(--fm-acc2,#f0d48c);font-weight:700;text-shadow:0 0 8px color-mix(in srgb,var(--fm-acc2,#f0d48c) 50%,transparent)}
+.custom-styles .qh-heat[data-t="2"]{opacity:.85;color:var(--fm-acc2,#f0d48c)}
+/* 板块小图标：照 data-b 认字，认不出的垫风羽印 */
+.custom-styles .qh-w,.custom-styles .qp-w{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.custom-styles .qh-h,.custom-styles .qp-h{flex-wrap:wrap;row-gap:4px}
+.custom-styles .qh-who,.custom-styles .qp-who,.custom-styles .qh-heat,.custom-styles .qp-re{white-space:nowrap}
+.custom-styles .qh-w::before,.custom-styles .qp-w::before{content:"";flex:none;width:17px;height:17px;margin:-3px 0 -3px -3px;background:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7a55ee12e9142083ecf052d3e5a17fd4bbff3cba/qf_seal.webp") center/72% no-repeat;opacity:.95}
+.custom-styles .sz-net.qf [data-b*="杂谈"]::before,.custom-styles .sz-net.qf [data-b*="闲聊"]::before,.custom-styles .sz-net.qf [data-b*="八卦"]::before,.custom-styles .sz-net.qf [data-b*="吐槽"]::before,.custom-styles .sz-net.qf [data-b*="日常"]::before,.custom-styles .sz-net.qf [data-b*="灌水"]::before,.custom-styles .sz-net.qf [data-b*="闲话"]::before{background:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7a55ee12e9142083ecf052d3e5a17fd4bbff3cba/qf_icons.webp") 36.3636% 0/1200% 100% no-repeat}
+.custom-styles .sz-net.qf [data-b*="学"]::before,.custom-styles .sz-net.qf [data-b*="研究"]::before,.custom-styles .sz-net.qf [data-b*="书"]::before,.custom-styles .sz-net.qf [data-b*="术"]::before,.custom-styles .sz-net.qf [data-b*="知识"]::before,.custom-styles .sz-net.qf [data-b*="院"]::before{background:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7a55ee12e9142083ecf052d3e5a17fd4bbff3cba/qf_icons.webp") 100.0000% 0/1200% 100% no-repeat}
+.custom-styles .sz-net.qf [data-b*="交易"]::before,.custom-styles .sz-net.qf [data-b*="集市"]::before,.custom-styles .sz-net.qf [data-b*="买卖"]::before,.custom-styles .sz-net.qf [data-b*="收购"]::before,.custom-styles .sz-net.qf [data-b*="出售"]::before,.custom-styles .sz-net.qf [data-b*="商"]::before,.custom-styles .sz-net.qf [data-b*="市"]::before,.custom-styles .sz-net.qf [data-b*="换"]::before{background:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7a55ee12e9142083ecf052d3e5a17fd4bbff3cba/qf_icons.webp") 0.0000% 0/1200% 100% no-repeat}
+.custom-styles .sz-net.qf [data-b*="军"]::before,.custom-styles .sz-net.qf [data-b*="前线"]::before,.custom-styles .sz-net.qf [data-b*="防线"]::before,.custom-styles .sz-net.qf [data-b*="墙"]::before,.custom-styles .sz-net.qf [data-b*="哨"]::before,.custom-styles .sz-net.qf [data-b*="战况"]::before,.custom-styles .sz-net.qf [data-b*="战报"]::before,.custom-styles .sz-net.qf [data-b*="军情"]::before{background:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7a55ee12e9142083ecf052d3e5a17fd4bbff3cba/qf_icons.webp") 9.0909% 0/1200% 100% no-repeat}
+.custom-styles .sz-net.qf [data-b*="传闻"]::before,.custom-styles .sz-net.qf [data-b*="消息"]::before,.custom-styles .sz-net.qf [data-b*="情报"]::before,.custom-styles .sz-net.qf [data-b*="爆料"]::before,.custom-styles .sz-net.qf [data-b*="新闻"]::before,.custom-styles .sz-net.qf [data-b*="小道"]::before{background:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7a55ee12e9142083ecf052d3e5a17fd4bbff3cba/qf_icons.webp") 45.4545% 0/1200% 100% no-repeat}
+.custom-styles .sz-net.qf [data-b*="争鸣"]::before,.custom-styles .sz-net.qf [data-b*="辩"]::before,.custom-styles .sz-net.qf [data-b*="对线"]::before,.custom-styles .sz-net.qf [data-b*="论战"]::before,.custom-styles .sz-net.qf [data-b*="吵"]::before{background:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7a55ee12e9142083ecf052d3e5a17fd4bbff3cba/qf_icons.webp") 54.5455% 0/1200% 100% no-repeat}
+.custom-styles .sz-net.qf [data-b*="告示"]::before,.custom-styles .sz-net.qf [data-b*="公告"]::before,.custom-styles .sz-net.qf [data-b*="广播"]::before,.custom-styles .sz-net.qf [data-b*="站台"]::before,.custom-styles .sz-net.qf [data-b*="通告"]::before,.custom-styles .sz-net.qf [data-b*="布告"]::before{background:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7a55ee12e9142083ecf052d3e5a17fd4bbff3cba/qf_icons.webp") 63.6364% 0/1200% 100% no-repeat}
+.custom-styles .sz-net.qf [data-b*="组队"]::before,.custom-styles .sz-net.qf [data-b*="公会"]::before,.custom-styles .sz-net.qf [data-b*="招募"]::before,.custom-styles .sz-net.qf [data-b*="冒险"]::before,.custom-styles .sz-net.qf [data-b*="队"]::before{background:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7a55ee12e9142083ecf052d3e5a17fd4bbff3cba/qf_icons.webp") 72.7273% 0/1200% 100% no-repeat}
+.custom-styles .sz-net.qf [data-b*="委托"]::before,.custom-styles .sz-net.qf [data-b*="任务"]::before,.custom-styles .sz-net.qf [data-b*="悬赏"]::before,.custom-styles .sz-net.qf [data-b*="赏"]::before{background:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7a55ee12e9142083ecf052d3e5a17fd4bbff3cba/qf_icons.webp") 81.8182% 0/1200% 100% no-repeat}
+.custom-styles .sz-net.qf [data-b*="求助"]::before,.custom-styles .sz-net.qf [data-b*="求援"]::before,.custom-styles .sz-net.qf [data-b*="救"]::before,.custom-styles .sz-net.qf [data-b*="急"]::before{background:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7a55ee12e9142083ecf052d3e5a17fd4bbff3cba/qf_icons.webp") 18.1818% 0/1200% 100% no-repeat}
+.custom-styles .sz-net.qf [data-b*="寻人"]::before,.custom-styles .sz-net.qf [data-b*="找人"]::before,.custom-styles .sz-net.qf [data-b*="走失"]::before,.custom-styles .sz-net.qf [data-b*="失散"]::before,.custom-styles .sz-net.qf [data-b*="寻"]::before{background:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7a55ee12e9142083ecf052d3e5a17fd4bbff3cba/qf_icons.webp") 27.2727% 0/1200% 100% no-repeat}
+.custom-styles .sz-net.qf [data-b*="念"]::before,.custom-styles .sz-net.qf [data-b*="悼"]::before,.custom-styles .sz-net.qf [data-b*="平安"]::before,.custom-styles .sz-net.qf [data-b*="祈"]::before,.custom-styles .sz-net.qf [data-b*="祷"]::before,.custom-styles .sz-net.qf [data-b*="安息"]::before,.custom-styles .sz-net.qf [data-b*="报名"]::before{background:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7a55ee12e9142083ecf052d3e5a17fd4bbff3cba/qf_icons.webp") 90.9091% 0/1200% 100% no-repeat}
+/* 璐璐薇本人：头像（祂的表情图第二格）、名字后一枚金羽，整帖带一点风的青金 */
+.custom-styles .sz-net.qf .qlu{display:inline-flex;align-items:center;gap:5px;color:#d9f5c8;font-weight:700;opacity:1}
+.custom-styles .sz-net.qf .qlu::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@30ec5d517b23761e5149c9123b5871d4d72964fa/face_gwp_lixian.webp") 50% 0/300% 300% no-repeat;box-shadow:0 0 0 1px #e9d488,0 0 8px rgba(190,240,170,.55)}
+.custom-styles .sz-net.qf .qlu::after{content:"";flex:none;width:13px;height:13px;background:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7a55ee12e9142083ecf052d3e5a17fd4bbff3cba/qf_seal.webp") center/contain no-repeat}
+.custom-styles .qh-r .qr.qlu{display:block}
+.custom-styles .qh-r .qr.qlu b{display:inline-flex;align-items:center;gap:5px;color:#d9f5c8;opacity:1}
+.custom-styles .qh-r .qr.qlu b::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@30ec5d517b23761e5149c9123b5871d4d72964fa/face_gwp_lixian.webp") 50% 0/300% 300% no-repeat;box-shadow:0 0 0 1px #e9d488}
+.custom-styles .qf-post:has(.qp-who.qlu),.custom-styles .qf-hot:has(.qh-who.qlu){border-left-color:#bfe8a6;background:linear-gradient(100deg,rgba(150,210,140,.14),rgba(240,212,140,.08) 60%,transparent),color-mix(in srgb,var(--fm-bg2,#1c1a33) 70%,#000 30%);box-shadow:inset 0 0 0 1px rgba(200,235,170,.22)}
+/* 手机：横幅矮一截、换小图 */
+@media (max-width:640px){
+.custom-styles .qf-head{min-height:92px;padding:10px 14px 9px;background-image:linear-gradient(90deg,rgba(8,10,26,.82) 0%,rgba(8,10,26,.45) 45%,rgba(8,10,26,0) 75%),linear-gradient(0deg,color-mix(in srgb,var(--fm-bg2,#1c1a33) 92%,transparent) 0%,transparent 40%),url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7a55ee12e9142083ecf052d3e5a17fd4bbff3cba/qf_banner_m.webp")}
+.custom-styles .qf-head[data-mood="肃穆"]{background-image:linear-gradient(90deg,rgba(6,7,12,.84) 0%,rgba(6,7,12,.5) 45%,rgba(6,7,12,0) 75%),linear-gradient(0deg,rgba(14,16,22,.92) 0%,transparent 40%),url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7a55ee12e9142083ecf052d3e5a17fd4bbff3cba/qf_banner_mute_m.webp")}
+.custom-styles .qf-head .qn{font-size:1.45em}
+.custom-styles .qf-head .qw{top:8px;right:8px}
+.custom-styles .qf-hot::before{width:110px;height:110px}
+}
