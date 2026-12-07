@@ -1,0 +1,249 @@
+/* 演出（模组）：题牌、登场牌、招式横幅的底图和立绘、检定的印和伤害数、击破和濒危、史诗战的压迫、页头的环境层、对话的语气。
+   动画一律只播一回、fill 用 backwards，播完就是元素自己的样子，不留合成层；没有一直转的。 */
+@keyframes yc-rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes yc-ink{from{clip-path:inset(0 100% 0 0);opacity:.2;filter:blur(2px)}}
+@keyframes yc-ul{from{transform:scaleX(0);opacity:0}}
+@keyframes yc-open{from{clip-path:inset(50% 0 50% 0);opacity:0}}
+@keyframes yc-stamp{0%{opacity:0;transform:var(--st-t,none) scale(2.6)}60%{opacity:1;transform:var(--st-t,none) scale(.92)}}
+@keyframes yc-flash{0%,100%{opacity:0}12%{opacity:.6}30%{opacity:0}46%{opacity:.42}62%{opacity:0}}
+@keyframes yc-win{from{opacity:0;transform:translateX(46%)}}
+@keyframes yc-pin{from{opacity:0;transform:translateX(26%) scale(1.14)}}
+@keyframes yc-line{0%{background-position:200px 0;opacity:1}100%{background-position:0 0;opacity:0}}
+@keyframes yc-dim{0%,100%{opacity:0}16%{opacity:.6}62%{opacity:.5}}
+@keyframes yc-pop{0%{opacity:0;transform:translateY(16px) scale(.5)}40%{opacity:1;transform:translateY(-8px) scale(1.28)}}
+@keyframes yc-shake{0%,100%{transform:none}20%{transform:translateX(-3px) rotate(-.4deg)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
+@keyframes yc-sweep{from{clip-path:inset(0 100% 0 0);letter-spacing:.5em}}
+@keyframes yc-fall{from{background-position:0 -220px,0 -160px}}
+@keyframes yc-bolt{0%,100%{opacity:0}6%{opacity:.75}12%{opacity:.1}18%{opacity:.6}40%{opacity:0}}
+@keyframes yc-low{0%,100%{box-shadow:0 0 0 0 rgb(255 70 70 / 0)}30%,70%{box-shadow:0 0 0 3px rgb(255 70 70 / var(--yc-low,0)),0 0 16px 4px rgb(255 60 60 / var(--yc-low,0))}}
+@keyframes yc-bgin{from{opacity:0;transform:scale(1.08)}}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-box{display:block;margin:2px 0 4px;text-indent:0;text-align:left}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-box:not(:has(.yc-title,.yc-enter,.yc-raw)){display:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-box :is(i,em,b,small,span,u){font-style:normal;text-decoration:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-be,.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-te{display:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-raw{margin:4px 0;font-size:13px;color:var(--fm-ink2,#b9b2a2)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-raw b{margin-right:8px;color:var(--fm-acc2,#d6b26a)!important}
+/* ---- 题牌：每一轮一张，像动画每一话开头的小标题 ---- */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-title{position:relative;display:grid;justify-items:center;margin:2px auto 8px;padding:6px 20px 12px;text-align:center}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-title::before{content:"";width:min(74%,440px);height:1px;margin-bottom:10px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--fm-acc2,#d6b26a) 85%,transparent) 20%,color-mix(in srgb,var(--fm-acc2,#d6b26a) 85%,transparent) 80%,transparent)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-tn{display:flex;align-items:baseline;gap:.8em;font:700 11.5px/1.5 ui-sans-serif,system-ui,sans-serif;letter-spacing:.34em;color:var(--fm-acc2,#d6b26a);animation:yc-rise .5s ease-out backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-tn::before{content:"EPISODE";font-size:9.5px;letter-spacing:.5em;opacity:.72}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-tn b{margin:0 .1em;font-family:var(--fm-serif,serif);font-size:16px!important;font-weight:800!important;letter-spacing:.06em;color:var(--fm-acc2,#d6b26a)!important}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-tt{position:relative;margin-top:2px;padding-left:.2em;font-family:var(--fm-serif,serif);font-size:25px!important;font-weight:800!important;line-height:1.4;letter-spacing:.2em;color:var(--fm-head,#f6e7b8)!important;
+  text-shadow:0 2px 10px rgb(0 0 0 / .32);animation:yc-ink .9s cubic-bezier(.2,.7,.2,1) .15s backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-tt::after{content:"";position:absolute;left:6%;right:6%;bottom:-4px;height:5px;border-radius:50%;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--fm-acc2,#d6b26a) 78%,transparent),transparent 72%);animation:yc-ul .7s ease-out .75s backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-ts{margin-top:9px;font-family:var(--fm-serif,serif);font-size:14px;letter-spacing:.16em;color:var(--fm-ink2,#b9b2a2);animation:yc-rise .6s ease-out .8s backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-ts::before{content:"— "}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-ts::after{content:" —"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-ts:empty{display:none}
+/* ---- 登场牌：强敌一条红的警示，传奇、楼层主、首领、神性各一种颜色和徽记 ---- */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-enter{--ec:#ff4d4f;--ek-en:"WARNING";--ek-zh:"强敌";position:relative;isolation:isolate;display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:16px;align-items:center;min-height:132px;margin:6px -4px 16px;padding:0 0 0 20px;
+  overflow:hidden;border-radius:6px;color:#f3ece0;background:linear-gradient(100deg,color-mix(in srgb,var(--ec) 30%,#07060f) 0,color-mix(in srgb,var(--ec) 12%,#07060f) 55%,#07060f 100%);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ec) 70%,transparent),inset 0 0 44px color-mix(in srgb,var(--ec) 22%,transparent),0 10px 28px rgb(0 0 0 / .4);animation:yc-open .5s cubic-bezier(.2,.9,.2,1) backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-enter::after{content:"";position:absolute;right:-26px;top:50%;z-index:-1;width:200px;height:200px;transform:translateY(-50%);background:var(--yc-emi,none) center/contain no-repeat;opacity:.1;pointer-events:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-eb{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-eb::before,.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-eb::after{content:"";position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--ec) 18%,var(--ec) 82%,transparent);opacity:.9}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-eb::before{top:0}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-eb::after{bottom:0}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-em{grid-column:1;width:74px;height:74px;--st-t:none;background:var(--yc-emi,none) center/contain no-repeat;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--ec) 70%,transparent));animation:yc-stamp .5s cubic-bezier(.2,1.4,.4,1) .3s backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-ex{grid-column:2;display:grid;row-gap:3px;min-width:0;padding:24px 20px 22px 0}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-ek{display:flex;align-items:baseline;gap:12px;font:800 11px/1.5 ui-sans-serif,system-ui,sans-serif;letter-spacing:.42em;color:var(--ec)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-ek::before{content:var(--ek-en)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-ek::after{content:var(--ek-zh);font-size:11.5px;letter-spacing:.3em;color:#fff;opacity:.82}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-enter b.yc-en{min-width:0;font-family:var(--fm-serif,serif);font-size:27px!important;font-weight:800!important;line-height:1.3;letter-spacing:.1em;color:#fff!important;text-shadow:0 0 18px color-mix(in srgb,var(--ec) 80%,transparent),0 2px 4px rgb(0 0 0 / .6);
+  animation:yc-ink .7s cubic-bezier(.2,.7,.2,1) .35s backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-e2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-et{font-family:var(--fm-serif,serif);font-size:15px;font-weight:600;letter-spacing:.14em;color:color-mix(in srgb,var(--ec) 62%,#fff)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-et:empty{display:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-el{padding:0 9px;border-radius:99px;font-size:11.5px;line-height:1.7;letter-spacing:.06em;color:#fff;background:rgb(0 0 0 / .35);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ec) 60%,transparent)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-el:empty{display:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-tags:not(:has(.yc-tg)){display:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-tg{padding:1px 10px 2px;border-radius:4px;font-size:12px;font-weight:700;letter-spacing:.1em;color:color-mix(in srgb,var(--ec) 45%,#fff);background:color-mix(in srgb,var(--ec) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ec) 50%,transparent);
+  animation:yc-rise .4s ease-out calc(.7s + var(--d,0) * .12s) backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-tg:nth-child(2){--d:1}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-tg:nth-child(3){--d:2}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-tg:nth-child(n+4){--d:3}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-ed{margin-top:5px;font-family:var(--fm-serif,serif);font-size:14px;line-height:1.6;letter-spacing:.04em;color:#e9e1d2;text-shadow:0 1px 3px rgb(0 0 0 / .7)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-ed:empty{display:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-enter[data-c="强敌"] .yc-eb::before,.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-enter[data-c="强敌"] .yc-eb::after{height:13px;background:repeating-linear-gradient(-45deg,var(--ec) 0 11px,rgb(0 0 0 / .55) 11px 22px);opacity:.92}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-enter[data-c="强敌"] .yc-eb{background:var(--ec);animation:yc-flash 1.1s linear .15s backwards;opacity:0}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-enter[data-c="强敌"] .yc-eb::before,.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-enter[data-c="强敌"] .yc-eb::after{opacity:1}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-enter[data-c="强敌"]{box-shadow:inset 0 0 0 1px var(--ec),inset 0 0 60px color-mix(in srgb,var(--ec) 30%,transparent),0 0 26px color-mix(in srgb,var(--ec) 30%,transparent),0 10px 28px rgb(0 0 0 / .45)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-enter[data-c="强敌"] .yc-ek::before{content:"⚠ WARNING ⚠"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-enter[data-c="强敌"]{--ec:#ff4d4f;--ek-en:"WARNING";--ek-zh:"强敌";--yc-emi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_em_warn.webp")}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-enter[data-c="传奇"]{--ec:#f1c453;--ek-en:"LEGEND";--ek-zh:"传奇";--yc-emi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_em_legend.webp")}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-enter[data-c="楼层主"]{--ec:#a98bff;--ek-en:"FLOOR MASTER";--ek-zh:"楼层主";--yc-emi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_em_floor.webp")}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-enter[data-c="首领"]{--ec:#ff7a45;--ek-en:"BOSS";--ek-zh:"首领";--yc-emi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_em_boss.webp")}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-enter[data-c="神性"]{--ec:#fff0c2;--ek-en:"DIVINE";--ek-zh:"神性";--yc-emi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_em_divine.webp")}
+/* 强敌那一张的条纹不跟着闪：单放一层 */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-enter[data-c="强敌"]::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:repeating-linear-gradient(-45deg,var(--ec) 0 11px,rgb(0 0 0 / .55) 11px 22px) top/100% 13px no-repeat,repeating-linear-gradient(-45deg,var(--ec) 0 11px,rgb(0 0 0 / .55) 11px 22px) bottom/100% 13px no-repeat}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-enter[data-c="强敌"] .yc-eb::before,.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-enter[data-c="强敌"] .yc-eb::after{display:none}
+/* ---- 立绘的窗：横幅和登场牌共用。借本体的立绘表（--por 那一套），有立绘才占地方 ---- */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-w.yc-w{grid-column:3;align-self:stretch;display:var(--ot,var(--pczd,none));position:relative;z-index:1;width:min(36vw,280px);min-height:0;margin:0;padding:0;overflow:hidden;border:0;border-radius:0;background:none;box-shadow:none;
+  clip-path:polygon(24% 0,100% 0,100% 100%,0 100%);animation:yc-win .5s cubic-bezier(.2,.9,.2,1) .1s backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-w .yc-p{position:absolute;left:50%;top:-12px;translate:-50% 0;height:340px;aspect-ratio:2/3;background:var(--por,none) calc(var(--p0,5%) + var(--yc-o,2) * var(--pk,30%)) 0/var(--pw,600%) 150% no-repeat;filter:saturate(1.08) contrast(1.04);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%);animation:yc-pin .7s cubic-bezier(.16,.9,.2,1) .1s backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-w .yc-l{position:absolute;inset:0;background:repeating-linear-gradient(100deg,transparent 0 22px,rgb(255 244 214 / .16) 22px 24px,transparent 24px 61px);mix-blend-mode:screen;opacity:0;animation:yc-line .9s ease-out .15s backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-w .yc-e{position:absolute;left:11%;top:-10%;bottom:-10%;width:3px;transform:skewX(-13deg);background:linear-gradient(180deg,transparent,rgb(255 236 190 / .95) 30%,rgb(255 236 190 / .95) 70%,transparent);box-shadow:0 0 14px rgb(255 214 140 / .8)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-enter[data-c="传奇"]{--yc-o:0}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-enter .yc-w .yc-e{background:linear-gradient(180deg,transparent,var(--ec) 30%,var(--ec) 70%,transparent);box-shadow:0 0 14px var(--ec)}
+/* ---- 招式横幅：底图、立绘、大字 ---- */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza > .yc-bg{--yc-sc:color-mix(in srgb,var(--wc,#e9cf8a) 12%,#07060f);position:absolute;inset:0;z-index:0;pointer-events:none;background:var(--yc-bgi,none) 100% 50%/cover no-repeat;animation:yc-bgin .8s ease-out backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza > .yc-bg::before{content:var(--yc-on,none);position:absolute;inset:0;
+  background:linear-gradient(90deg,var(--yc-sc) 0,color-mix(in srgb,var(--yc-sc) 92%,transparent) 34%,color-mix(in srgb,var(--yc-sc) 68%,transparent) 58%,color-mix(in srgb,var(--yc-sc) 18%,transparent) 84%,transparent)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:has(> .yc-bg) .wz-q{background:rgb(4 3 12 / .5)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:has(> .yc-bg) .wz-d{text-shadow:0 1px 3px rgb(0 0 0 / .9),0 0 8px rgb(0 0 0 / .6)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="剑"],[data-k*="刀"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_sword.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="枪"],[data-k*="矛"],[data-k*="戟"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_spear.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="斧"],[data-k*="锤"],[data-k*="拳"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_smash.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="弓"],[data-k*="弩"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_bow.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="盾"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_shield.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="术"],[data-k*="咏"],[data-k*="七课"],[data-k*="第八课"],[data-k*="大术"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_spell.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="同念"],[data-k*="落火"],[data-k*="兵团"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_host.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="呼吸"],[data-k*="调息"],[data-k*="岩息"],[data-k*="长气"],[data-k*="冥想"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_breath.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="誓"],[data-k*="立誓"],[data-k*="缄火"],[data-k*="圣钉"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_oath.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="饮血"],[data-k*="血誓"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_blood.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="祷告"],[data-k*="祈祷"],[data-k*="祷"],[data-k*="奇迹"],[data-k*="神迹"],[data-k*="回话"],[data-k*="神言"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_pray.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="圣歌"],[data-k*="歌"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_hymn.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="调曜"],[data-k*="曜"],[data-k*="结环"],[data-k*="铭环"],[data-k*="环印"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_star.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="祭火"],[data-k*="守火"],[data-k*="交火"],[data-k*="高座之火"],[data-k*="魔神之火"],[data-k*="借火"],[data-k*="残火"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_fire.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="古龙祷告"],[data-k*="龙语"],[data-k*="龙息"],[data-k*="吐息"],[data-k*="真龙"],[data-k*="龙裔"],[data-k*="龙血"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_dragon.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="铳"],[data-k*="晶匣"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_gun.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="灰帷"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_veil.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="摧锋"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_cuifeng.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="沸血"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_feixue.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="熔心"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_rongxin.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="洪流"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_hongliu.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="真理"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_zhenli.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="极光"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_jiguang.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="悲悯"],[data-k*="慈悯"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_beimin.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="断罪"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_duanzui.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="无形"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_wuxing.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="绝影"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_jueying.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="诡刃"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_guiren.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="惊弦"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_jingxian.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="行猎"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_xinglie.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="魔梭"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_mosuo.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="渊垒"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_yuanlei.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="死舞"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_siwu.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="阵剑"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_zhenjian.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="天平"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_tianping.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="鼎镬"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_dinghuo.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="千锤"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_qianchui.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="枯荣"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_kurong.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="铁律"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_tielv.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-k*="解构"]) > .yc-bg{--yc-bgi:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fd1abe0a5218b6cae43f7db08894991ddfc9c74e/yc_bg_jiegou.webp");--yc-on:""}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:has(> .yc-w){grid-template-columns:minmax(0,1fr) auto;column-gap:0;padding-right:0}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:has(> .yc-w) :is(.wz-who,.wz-n,.wz-k,.wz-d){grid-column:1}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:has(> .yc-w) .wz-k{justify-self:start;margin-top:3px;padding-bottom:2px;white-space:nowrap}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:has(> .yc-w) .wz-d{padding-right:20px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza > .yc-w.yc-w{grid-column:2;grid-row:1 / span 4;margin:-22px 0 -22px 6px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-r="Epic"],[data-r="史诗"]) > .yc-w.yc-w,.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-c="Art"],[data-c="技艺"]) > .yc-w.yc-w{width:min(24vw,150px);animation:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-r="Epic"],[data-r="史诗"]) > .yc-w :is(.yc-l,.yc-e),.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-c="Art"],[data-c="技艺"]) > .yc-w :is(.yc-l,.yc-e){display:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-r="Epic"],[data-r="史诗"]) > .yc-w .yc-p,.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-c="Art"],[data-c="技艺"]) > .yc-w .yc-p{top:-8px;height:260px;animation:none;opacity:.92}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-r="Legend"],[data-r="Unique"],[data-r="传说"],[data-r="传奇"],[data-r="唯一"],[data-r="独有"]):is([data-c="Active"],[data-c="Special"],[data-c="主动"],[data-c="命星"]){min-height:104px;align-content:center}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza > .yc-g{display:none;position:absolute;left:70px;right:0;top:50%;z-index:0;transform:translateY(-50%);overflow:hidden;font-family:var(--fm-serif,serif);font-size:74px;font-weight:900;line-height:1;letter-spacing:.12em;white-space:nowrap;
+  color:var(--wc,#e9cf8a);opacity:.06;pointer-events:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza > .yc-g::before{content:attr(data-n)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-r="Legend"],[data-r="Unique"],[data-r="传说"],[data-r="传奇"],[data-r="唯一"],[data-r="独有"]):is([data-c="Active"],[data-c="Special"],[data-c="主动"],[data-c="命星"]) > .yc-g{display:block;animation:yc-sweep 1s cubic-bezier(.2,.7,.2,1) .2s backwards}
+/* Legend、Unique 的主动招：整页暗一下，横幅自己亮着 */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-env{position:absolute;inset:0;z-index:0;display:block;overflow:hidden;pointer-events:none;border-radius:inherit;background:var(--yc-tod,none) top/100% 300px no-repeat}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-env::after{content:"";position:absolute;inset:0;background:#04030c;opacity:0}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-env:has(~ .sz-waza:is([data-r="Legend"],[data-r="Unique"],[data-r="传说"],[data-r="传奇"],[data-r="唯一"],[data-r="独有"]):is([data-c="Active"],[data-c="Special"],[data-c="主动"],[data-c="命星"]))::after{animation:yc-dim 1.5s ease-out .1s backwards}
+/* ---- 检定：印和伤害数 ---- */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-judge > .yc-st{position:absolute;right:18px;top:-12px;z-index:5;--st-t:rotate(-9deg);--st-en:"GREAT SUCCESS";transform:var(--st-t);padding:2px 12px 3px 14px;border:2.5px solid currentColor;border-radius:6px;
+  font-family:var(--fm-serif,serif);font-size:19px;font-weight:900;font-style:normal;line-height:1.3;letter-spacing:.22em;text-align:center;color:#ffd86b;background:rgb(10 8 20 / .5);text-shadow:0 0 12px currentColor;
+  box-shadow:inset 0 0 0 1.5px rgb(0 0 0 / .4),0 0 18px color-mix(in srgb,currentColor 45%,transparent);pointer-events:none;animation:yc-stamp .45s cubic-bezier(.2,1.5,.4,1) 1s backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-judge > .yc-st::before{content:attr(data-o)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-judge > .yc-st::after{content:var(--st-en);display:block;margin-top:1px;font:800 8px/1.3 ui-sans-serif,system-ui,sans-serif;letter-spacing:.3em;opacity:.85;text-shadow:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-judge > .yc-st[data-o="暴击"]{--st-en:"CRITICAL";color:#ff9a4a}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-judge > .yc-st:is([data-o="大失手"],[data-o="砸了"]){--st-en:"FUMBLE";--st-t:rotate(7deg);color:#e0525a}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-judge > .yc-st:is([data-o="落空"],[data-o="没成"]){--st-en:"MISS";--st-t:rotate(-4deg);font-size:15px;border-width:2px;color:#a3acbf;text-shadow:none;box-shadow:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-judge[data-d="20"]{outline:1.5px solid rgb(255 216 107 / .85);outline-offset:3px;box-shadow:0 0 38px rgb(255 216 107 / .32)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-judge[data-d="1"]{outline:1.5px solid rgb(176 58 68 / .85);outline-offset:3px;box-shadow:0 0 30px rgb(160 30 40 / .35);animation:yc-shake .5s linear 1.2s backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-judge > .yc-dmg{position:absolute;right:34px;bottom:78px;z-index:6;font-family:var(--fm-serif,serif);font-size:32px;font-weight:900;font-style:italic;line-height:1;letter-spacing:.02em;color:#fff;-webkit-text-stroke:1px #a11419;
+  text-shadow:0 2px 0 #7a0c0c,0 0 14px #ff5a4a;pointer-events:none;animation:yc-pop .8s cubic-bezier(.2,.9,.3,1) 1.4s backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-judge > .yc-dmg::before{content:"−" attr(data-v)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-judge > .yc-dmg[data-v=""]{display:none}
+/* ---- 敌情：击破、破势、危险；遭遇的结果 ---- */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-foe:has(> .sz-bar.hp[style^="--v:0;"]) > *{filter:grayscale(.8) brightness(.8)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-foe:has(> .sz-bar:is(.hp,.st)[style^="--v:0;"])::after{content:"击破";position:absolute;right:16px;top:8px;--st-t:rotate(-8deg);transform:var(--st-t);padding:1px 12px 2px 14px;border:2.5px solid currentColor;border-radius:6px;
+  font-family:var(--fm-serif,serif);font-size:18px;font-weight:900;letter-spacing:.24em;color:#ff5a52;background:rgb(10 8 20 / .55);text-shadow:0 0 10px currentColor;animation:yc-stamp .45s cubic-bezier(.2,1.5,.4,1) .4s backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-foe:has(> .sz-bar.st[style^="--v:0;"]):not(:has(> .sz-bar.hp[style^="--v:0;"]))::after{content:"破势";color:#ffb14a}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-foe:is([data-th="危险"],[data-th="致命"]){box-shadow:inset 0 0 0 1px rgb(255 77 79 / .7),0 0 16px rgb(255 60 60 / .28)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-foe[data-th="致命"] .f-h em{color:#ff6b6b;text-shadow:0 0 10px #ff3b3b}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-enc[data-s]{position:relative}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-enc[data-s]::after{content:"VICTORY";margin-left:6px;padding:0 12px;border:2px solid currentColor;border-radius:5px;--st-t:rotate(-5deg);transform:var(--st-t);font:900 13px/1.6 ui-sans-serif,system-ui,sans-serif;letter-spacing:.3em;color:#ffd86b;
+  text-shadow:0 0 10px currentColor;animation:yc-stamp .45s cubic-bezier(.2,1.5,.4,1) .3s backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-enc[data-s="已败"]::after{content:"DEFEAT";color:#e0525a}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-enc[data-s="敌退"]::after{content:"REPELLED";color:#9fd0ff}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-enc:is([data-s="脱离"],[data-s="停手"])::after{content:"DISENGAGED";color:#b9c0cf}
+/* ---- 浮栏：HP 掉到四分之一以下亮红圈，归零变灰（照格子上现成的 --hv、--hm 算）---- */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-pfc{--yc-low:clamp(0,calc((.25 - var(--hv,1) / var(--hm,1)) * 999),1);--yc-down:clamp(0,calc((.5 - var(--hv,1)) * 999),1)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-pfc .sz-pfa{outline:2px solid rgb(255 70 70 / var(--yc-low,0));outline-offset:1px;filter:grayscale(var(--yc-down,0)) brightness(calc(1 - var(--yc-down,0) * .35));animation:yc-low 1.4s ease-in-out .3s 2 backwards}
+/* ---- 史诗战：正文页压一圈暗红，阶段名扫出来 ---- */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-env[data-boss]{box-shadow:inset 0 0 90px 10px rgb(120 6 18 / .34),inset 0 0 0 1px rgb(190 30 40 / .35);animation:yc-rise .8s ease-out backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-boss .b-pn{animation:yc-sweep 1s cubic-bezier(.2,.7,.2,1) .4s backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-boss .b-n{animation:yc-ink .8s cubic-bezier(.2,.7,.2,1) .1s backwards}
+/* ---- 页头的环境层：钟点的色调，天气的一层。只铺在页头两百来像素，很淡 ---- */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-env::before{content:"";position:absolute;left:0;right:0;top:0;height:300px;opacity:.75;background:var(--yc-wx,none);
+  -webkit-mask-image:linear-gradient(180deg,#000 12%,transparent);mask-image:linear-gradient(180deg,#000 12%,transparent);animation:var(--yc-wxa,none)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-env:is([data-h="5"],[data-h="6"],[data-h="7"]){--yc-tod:linear-gradient(180deg,rgb(255 214 170 / .2),rgb(255 190 200 / .08) 50%,transparent)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-env:is([data-h="17"],[data-h="18"],[data-h="19"]){--yc-tod:linear-gradient(180deg,rgb(255 150 70 / .22),rgb(200 90 110 / .08) 50%,transparent)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-env:is([data-h="20"],[data-h="21"],[data-h="22"],[data-h="23"],[data-h="0"],[data-h="1"],[data-h="2"],[data-h="3"],[data-h="4"]){--yc-tod:linear-gradient(180deg,rgb(40 60 170 / .26),rgb(30 30 90 / .1) 55%,transparent)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-env:is([data-w*="雨"]):not([data-w*="无雨"]):not([data-w*="雨停"]):not([data-w*="雨后"]):not([data-w*="雨歇"]){--yc-wx:repeating-linear-gradient(100deg,transparent 0 13px,rgb(190 215 255 / .26) 13px 14px,transparent 14px 29px),repeating-linear-gradient(100deg,transparent 0 37px,rgb(220 235 255 / .2) 37px 38.5px,transparent 38.5px 71px);--yc-wxa:yc-fall 1.6s linear backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-env:is([data-w*="雪"],[data-w*="霰"]):not([data-w*="无雪"]):not([data-w*="雪停"]):not([data-w*="雪后"]):not([data-w*="积雪"]){--yc-wx:radial-gradient(circle at 23% 31%,rgb(255 255 255 / .85) 0 1.5px,transparent 2.3px) 0 0/97px 113px,radial-gradient(circle at 71% 64%,rgb(255 255 255 / .6) 0 2.2px,transparent 3.2px) 0 0/151px 137px,radial-gradient(circle at 44% 82%,rgb(255 255 255 / .45) 0 1.1px,transparent 1.9px) 0 0/61px 71px,radial-gradient(circle at 88% 17%,rgb(255 255 255 / .5) 0 3px,transparent 4.2px) 0 0/233px 199px;--yc-wxa:yc-fall 3s ease-out backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-env:is([data-w*="雾"],[data-w*="霭"],[data-w*="霾"]):not([data-w*="无雾"]):not([data-w*="雾散"]){--yc-wx:linear-gradient(180deg,rgb(210 220 235 / .22),rgb(210 220 235 / .1) 60%,transparent),radial-gradient(ellipse 60% 50% at 30% 20%,rgb(230 236 246 / .2),transparent 70%);--yc-wxa:yc-rise 1.6s ease-out backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-env:is([data-w*="沙"],[data-w*="尘"]){--yc-wx:linear-gradient(180deg,rgb(214 170 100 / .24),rgb(214 170 100 / .08) 60%,transparent),repeating-linear-gradient(172deg,transparent 0 17px,rgb(235 200 140 / .14) 17px 18px,transparent 18px 43px);--yc-wxa:yc-rise 1.2s ease-out backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-env:is([data-w*="雷"],[data-w*="暴风雨"],[data-w*="暴雨"]):not([data-w*="无雷"]){--yc-wx:linear-gradient(180deg,rgb(200 190 255 / .2),transparent 70%),repeating-linear-gradient(100deg,transparent 0 13px,rgb(190 215 255 / .28) 13px 14px,transparent 14px 29px);--yc-wxa:yc-fall 1.2s linear backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-env:is([data-w*="雷"]):not([data-w*="无雷"])::after{animation:yc-bolt 1.2s linear .3s backwards;background:#dfe4ff}
+/* ---- 对话的语气 ---- */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-say-b > p.yc-shout{font-size:1.12em;font-weight:700;letter-spacing:.04em;animation:yc-shake .45s linear .25s backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-say-b > p.yc-hush{font-size:.93em;letter-spacing:.08em;opacity:.78}
+/* ---- 主线开幕的章题：一笔一笔洇出来 ---- */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-qc .qc-ml{animation:yc-ink 1.2s cubic-bezier(.2,.7,.2,1) .2s backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-qc .qc-desc{animation:yc-rise .7s ease-out 1s backwards}
+/* 扩展页被搬空了，页签藏起来；没有正文的回复，这一块留在扩展页，本体那一层不排格子 */
+.custom-styles .rili-markdown-renderer:has(.sz-prose > .yc-box):not(:has(.p-mod .sz-mods)) .sz-tab.t-mod{display:none!important}
+.custom-styles .p-mod .sz-mods[data-k="演出"]{display:block}
+/* 前传那一纪横幅是羊皮纸底、深色字：底图压成一层淡褐的版画，登场牌和题牌照旧 */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-eram.era-pre ~ * .sz-waza > .yc-bg{opacity:.5;mix-blend-mode:multiply;filter:sepia(.95) saturate(.7) brightness(1.5) contrast(.85)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-eram.era-pre ~ * .sz-waza:has(> .yc-bg) .wz-d{text-shadow:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-eram.era-pre ~ * .sz-waza > .yc-g{color:#5b3a1e;opacity:.05}
+/* 前传的正文页是浅色羊皮纸：钟点的色调不铺，天气反成深色叠上去 */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-eram.era-pre ~ * .yc-env{background-image:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-eram.era-pre ~ * .yc-env::before{filter:invert(1);mix-blend-mode:multiply;opacity:.45}
+/* 山铜纪横幅左边有一道白石：底图从白石右边起 */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-eram.era-bronze ~ * .sz-waza > .yc-bg{left:64px}
+@media (prefers-reduced-motion:reduce){.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer :is(.yc-box,.yc-box *,.yc-w,.yc-w *,.yc-bg,.yc-g,.yc-st,.yc-dmg,.yc-env,.sz-pfa,.sz-judge,.sz-boss *,.sz-say-b > p,.sz-qc *),.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer :is(.yc-box *,.yc-env,.sz-foe,.sz-enc,.yc-enter)::before,.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer :is(.yc-box *,.yc-env,.sz-foe,.sz-enc,.yc-enter)::after{animation:none!important}}
+/* 手机：牌收窄，立绘的窗窄一点，不出速度线；页头那一层不动 */
+@media (max-width:639px){
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-title{padding:4px 10px 10px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-tt{font-size:21px!important;letter-spacing:.14em}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-ts{font-size:13px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-enter{column-gap:8px;min-height:104px;margin:6px 0 14px;padding-left:10px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-em{width:40px;height:40px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-ex{padding:20px 6px 16px 0;row-gap:2px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-enter b.yc-en{font-size:19px!important;letter-spacing:.04em}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-ek{letter-spacing:.3em}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-tags{gap:4px;margin-top:3px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-tg{padding:0 6px 1px;font-size:11px;letter-spacing:.04em}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-enter .yc-w.yc-w{width:25vw}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-et{font-size:13.5px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-ed{font-size:13px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-w.yc-w{width:30vw}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-w .yc-p{top:-6px;height:300px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-w :is(.yc-l,.yc-e){display:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza > .yc-bg::before{background:linear-gradient(90deg,var(--yc-sc) 0,color-mix(in srgb,var(--yc-sc) 90%,transparent) 45%,color-mix(in srgb,var(--yc-sc) 62%,transparent) 76%,color-mix(in srgb,var(--yc-sc) 34%,transparent))}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:has(> .yc-w) .wz-d{padding-right:10px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-r="Epic"],[data-r="史诗"]) > .yc-w.yc-w,.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza:is([data-c="Art"],[data-c="技艺"]) > .yc-w.yc-w{width:22vw}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-waza > .yc-g{left:50px;font-size:52px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-judge > .yc-st{right:5px;top:-14px;padding:0 6px 1px 8px;border-width:2px;font-size:12.5px;letter-spacing:.12em}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-judge > .yc-st::after{display:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-judge > .yc-st:is([data-o="落空"],[data-o="没成"]){font-size:11.5px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-judge > .yc-dmg{right:16px;bottom:96px;font-size:26px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-env{background-size:100% 200px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .yc-env::before{height:200px;animation:none}
+}
