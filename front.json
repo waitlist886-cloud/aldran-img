@@ -1,0 +1,43 @@
+{
+ "repo": "waitlist886-cloud/aldran-img",
+ "shell": "e099abbbc382aebfabbbe66f5c1c9ce5f6d2e44d",
+ "books": {
+  "moon": {
+   "core": "dc17a191e677d71c809d82a6a033f55e5473ea25",
+   "parts": {
+    "assets/cg/": "d41c694b62f5571a78bcf7715d1bf06df35129c7",
+    "assets/ps/": "abaa2b06e7f7ce81c4ecf4958afefdabf556a27a"
+   }
+  },
+  "strife": {
+   "core": "6376e387fa59bcb5382f93b4c903688ef2730d65",
+   "parts": {
+    "assets/cg/": "ba49f57946449117bfba3a985d62ea19c9f92220",
+    "assets/ps/": "2725e42a6556ed25d9b2664141a63f571da670e1"
+   }
+  },
+  "bronze": {
+   "core": "3a48c0f752004b83794c3f49be60d1f89b49693a",
+   "parts": {
+    "assets/cg/": "4b4908dc6b58965ccc57a8ce83aa09f6a5fce955",
+    "assets/ps/": "e60d0dd56315686a5cb77d270c5df87ebbe83e2f"
+   }
+  },
+  "maze": {
+   "core": "9ee3d218076985495fe881451e4905b6d9daa9e1",
+   "parts": {
+    "assets/cg/": "d2cf75c836610e2dbcc8989fcafb28201f83121b",
+    "assets/ps/": "5fc0f32ca8541c0f566886cc3f676915290b65c7",
+    "assets/pt/": "f00c943ec662522c26842593d3ed168f04baef4f"
+   }
+  },
+  "now": {
+   "core": "492c6dfd2b5c3ca2f894981aa6af82d21d25b3a0",
+   "parts": {
+    "assets/ps/": "d9c5d9ad9b91e903c274ed582a9ca65a9d55f24b"
+   }
+  }
+ },
+ "n": 1796782043,
+ "g": 94
+}
