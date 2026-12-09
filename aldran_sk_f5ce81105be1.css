@@ -1,0 +1,257 @@
+/* 时刻（模组）：兆、临、过、世界线四种牌。徽记是一只二十二格的刻盘，针指到正上方就是那一刻到了。
+   动画只播一回、fill 用 backwards，播完就是元素自己的样子；没有一直转的。牌自己垫深色底，五纪的页上都看得清。 */
+@keyframes sk-rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes sk-hand{from{transform:rotate(var(--h0,40deg))}}
+@keyframes sk-open{from{clip-path:inset(0 50% 0 50%);opacity:0}}
+@keyframes sk-ring{0%{transform:scale(.5);opacity:0}40%{opacity:.9}100%{transform:scale(2.3);opacity:0}}
+@keyframes sk-ink{from{clip-path:inset(0 100% 0 0);opacity:.2;filter:blur(2px)}}
+@keyframes sk-beam{0%{opacity:0;transform:scaleY(.2)}30%{opacity:1}100%{opacity:.55;transform:none}}
+@keyframes sk-jolt{0%,100%{transform:none;filter:none}15%{transform:translateX(-4px);filter:hue-rotate(40deg)}30%{transform:translateX(3px)}45%{transform:translateX(-2px);filter:hue-rotate(-30deg)}60%{transform:translateX(1px)}}
+@keyframes sk-breath{0%{opacity:0;transform:scale(.55)}45%{opacity:1}100%{opacity:.7;transform:none}}
+@keyframes sk-tick{50%{transform:rotate(calc(var(--ha) + 4deg))}}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-box{display:block;margin:2px 0 6px;text-indent:0;text-align:left}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-box:not(:has(.sk-omen,.sk-fall,.sk-past,.sk-line,.sk-raw,.sk-eve)){display:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-box :is(i,em,b,small,span){font-style:normal;text-decoration:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-be{display:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-raw{margin:4px 0;font-size:13px;color:var(--fm-ink2,#b9b2a2)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-raw b{margin-right:8px;color:var(--fm-acc2,#d6b26a)!important}
+/* 刻盘：一圈二十二格，一根针。--ha 是针指的方向（180deg 朝正上），--h0 是它从哪里转过来 */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-dial{--ds:30px;--ha:180deg;position:relative;flex:none;display:block;width:var(--ds);height:var(--ds)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-dial::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from -1.2deg,var(--sc) 0 2.4deg,transparent 2.4deg 16.3636deg);
+  -webkit-mask-image:radial-gradient(circle,transparent 47%,#000 49% 66%,transparent 68%);mask-image:radial-gradient(circle,transparent 47%,#000 49% 66%,transparent 68%)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-dial::after{content:"";position:absolute;left:50%;top:50%;width:2px;height:47%;margin-left:-1px;border-radius:2px;transform-origin:50% 0;transform:rotate(var(--ha));
+  background:linear-gradient(180deg,color-mix(in srgb,var(--sc) 30%,transparent),var(--sc));box-shadow:0 0 6px var(--sc);animation:sk-hand 1.3s cubic-bezier(.2,.8,.2,1) .2s backwards}
+/* 四种牌共用的底 */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer :is(.sk-omen,.sk-past,.sk-line){--sc:#b9c6dc;position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:5px -2px;padding:7px 14px 7px 10px;border-radius:5px;color:#e6e2d8;
+  background:linear-gradient(100deg,#151726 0,#0e0f1a 70%,#0b0b14 100%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 34%,transparent),inset 3px 0 0 var(--sc),0 4px 14px rgb(0 0 0 / .28);animation:sk-rise .5s ease-out backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-k{display:inline-flex;align-items:baseline;gap:7px;font:800 12.5px/1.5 var(--fm-serif,serif);letter-spacing:.2em;color:var(--sc)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-k::after{font:700 8.5px/1.5 ui-sans-serif,system-ui,sans-serif;letter-spacing:.34em;opacity:.7}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer :is(.sk-omen,.sk-past) b.sk-n{font-family:var(--fm-serif,serif);font-size:15.5px!important;font-weight:800!important;letter-spacing:.12em;color:#fff!important}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer :is(.sk-omen,.sk-past) .sk-d{flex:1 1 220px;min-width:0;font-family:var(--fm-serif,serif);font-size:13.5px;line-height:1.6;letter-spacing:.03em;color:#d9d4c8}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-d:empty,.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-y:empty{display:none}
+/* 兆：针差一格 */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-omen{--sc:#9fb6d8}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-omen .sk-dial{--ha:163.6deg;--h0:40deg}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-omen .sk-k::before{content:"兆"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-omen .sk-k::after{content:"OMEN"}
+/* 临：这一刻落下来。一张居中的牌，刻盘大一号，针指到正上，外圈荡一下 */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fall{--sc:#f2e3b4;position:relative;isolation:isolate;display:grid;justify-items:center;margin:8px -4px 14px;padding:20px 18px 18px;overflow:hidden;border-radius:6px;text-align:center;color:#efe9da;
+  background:radial-gradient(ellipse 70% 90% at 50% 0,#2a2540 0,#12111f 55%,#0a0a13 100%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 55%,transparent),inset 0 0 50px rgb(242 227 180 / .1),0 10px 28px rgb(0 0 0 / .42);
+  animation:sk-open .6s cubic-bezier(.2,.9,.2,1) backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fall::before,.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fall::after{content:"";position:absolute;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,var(--sc) 30%,var(--sc) 70%,transparent);opacity:.8}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fall::before{top:7px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fall::after{bottom:7px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-beam{position:absolute;left:50%;top:0;bottom:0;z-index:-1;width:180px;margin-left:-90px;transform-origin:50% 0;background:linear-gradient(180deg,rgb(242 227 180 / .22),rgb(242 227 180 / .05) 60%,transparent);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 40%,#000 60%,transparent);mask-image:linear-gradient(90deg,transparent,#000 40%,#000 60%,transparent);opacity:.55;animation:sk-beam 1.1s ease-out .2s backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fall .sk-dial{--ds:58px;--ha:180deg;--h0:20deg;margin-bottom:6px;filter:drop-shadow(0 0 8px rgb(242 227 180 / .6))}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fall .sk-dial::after{width:2.5px;animation-duration:1.5s}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fall .sk-x{display:grid;justify-items:center;row-gap:3px;min-width:0}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fall .sk-x::before{content:"";position:absolute;left:50%;top:20px;width:58px;height:58px;margin-left:-29px;border-radius:50%;border:1.5px solid var(--sc);opacity:0;pointer-events:none;animation:sk-ring 1.2s ease-out 1.5s backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fall .sk-k{font-size:12px;letter-spacing:.5em;padding-left:.5em}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fall .sk-k::before{content:"时刻"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fall .sk-k::after{content:"THE HOUR"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fall b.sk-n{font-family:var(--fm-serif,serif);font-size:27px!important;font-weight:800!important;line-height:1.35;letter-spacing:.24em;padding-left:.24em;color:#fff!important;
+  text-shadow:0 0 18px rgb(242 227 180 / .6),0 2px 4px rgb(0 0 0 / .6);animation:sk-ink .9s cubic-bezier(.2,.7,.2,1) 1s backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fall .sk-y{font:600 12px/1.6 ui-sans-serif,system-ui,sans-serif;letter-spacing:.22em;color:color-mix(in srgb,var(--sc) 80%,#fff)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fall .sk-d{max-width:34em;margin-top:5px;font-family:var(--fm-serif,serif);font-size:14.5px;line-height:1.7;letter-spacing:.05em;color:#ece5d4;animation:sk-rise .6s ease-out 1.5s backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fall .sk-p{margin-top:8px;padding:1px 12px 2px;border-radius:99px;font-size:11.5px;letter-spacing:.14em;color:#12111f;background:var(--sc);animation:sk-rise .5s ease-out 1.8s backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fall .sk-p::before{content:"你在场"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fall[data-p="不在场"] .sk-p{color:var(--sc);background:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 60%,transparent)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fall[data-p="不在场"] .sk-p::before{content:"远方传来的消息"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fall[data-p=""] .sk-p{display:none}
+/* 过：针走过去了。如常是灰的，补位青的，改写紫红、抖一下 */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-past{--sc:#8f98aa}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-past .sk-dial{--ha:196.4deg;--h0:180deg}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-past .sk-k::before{content:"过"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-past .sk-k::after{content:"PASSED"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-r{padding:0 9px 1px;border-radius:4px;font-size:11.5px;font-weight:700;letter-spacing:.12em;color:#10111c;background:var(--sc)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-past .sk-r::before{content:"如常"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-past[data-r=""] .sk-r{display:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-past[data-r="补位"]{--sc:#7fd6c8}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-past[data-r="补位"] .sk-r::before{content:"补位 · 世界换了一条路"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-past[data-r="改写"]{--sc:#e58cff;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 55%,transparent),inset 3px 0 0 var(--sc),0 0 18px rgb(229 140 255 / .22),0 4px 14px rgb(0 0 0 / .28);animation:sk-rise .5s ease-out backwards,sk-jolt .6s linear .6s backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-past[data-r="改写"] .sk-r::before{content:"改写 · 这一刻换了样子"}
+/* 世界线：这一局跟正史岔开的地方 */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-line{--sc:#8fd0ff;align-items:baseline}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-line .sk-k::before{content:"世界线"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-line .sk-k::after{content:"WORLD LINE"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-line :is(.sk-l1,.sk-l2){flex:1 1 100%;min-width:0;padding-left:2px;font-family:var(--fm-serif,serif);font-size:13.5px;line-height:1.6;letter-spacing:.03em;color:#dfe6ee}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-line :is(.sk-l1,.sk-l2)::before{margin-right:9px;padding:0 7px 1px;border-radius:3px;font:700 11px/1.5 ui-sans-serif,system-ui,sans-serif;letter-spacing:.14em;color:#0e1220;background:var(--sc)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-line .sk-l1::before{content:"大势"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-line .sk-l2::before{content:"改写";background:#e58cff}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-line :is(.sk-l1,.sk-l2):empty{display:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-line:has(.sk-l2:not(:empty)){--sc:#c7a6ff;animation:sk-rise .5s ease-out backwards,sk-jolt .6s linear .5s backwards}
+/* ---------- 12-08f 近了的演出 ----------
+   近：跟兆同一种牌，针又近半格，带一枚倒数。
+   将临、分歧：一道带子，横在分支上头。将临是金的，针停在正上方前头一点、颤两下；分歧是蓝的，三道浪。
+   上下两道细齿像刻度，后头一团光呼一口气就停。动画都只播一回。 */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-omen.sk-near{--sc:#d4dcf2}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-omen.sk-near .sk-dial{--ha:172deg;--h0:120deg}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-omen.sk-near .sk-k::before{content:"近"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-omen.sk-near .sk-k::after{content:"DRAWING NEAR"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-cd{padding:0 9px 1px;border-radius:99px;font:700 11.5px/1.6 ui-sans-serif,system-ui,sans-serif;letter-spacing:.1em;color:#10111c;background:var(--sc)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-cd:empty{display:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-eve{--sc:#f2e3b4;position:relative;isolation:isolate;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:18px;margin:18px -4px 14px;padding:18px 20px 18px 18px;overflow:hidden;border-radius:6px;
+  text-indent:0;text-align:left;color:#efe9da;background:linear-gradient(90deg,#1e1a30 0,#110f1c 60%,#0a0a13 100%);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 55%,transparent),inset 0 0 60px rgb(242 227 180 / .08),0 10px 28px rgb(0 0 0 / .42);animation:sk-open .7s cubic-bezier(.2,.9,.2,1) backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-eve :is(i,em,b,small,span){font-style:normal;text-decoration:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-eve::before,.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-eve::after{content:"";position:absolute;left:0;right:0;height:5px;background:repeating-linear-gradient(90deg,var(--sc) 0 1.5px,transparent 1.5px 9px);opacity:.3}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-eve::before{top:0}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-eve::after{bottom:0}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-halo{position:absolute;left:-4px;top:50%;z-index:-1;width:136px;height:136px;margin-top:-68px;border-radius:50%;background:radial-gradient(circle,rgb(242 227 180 / .24),transparent 66%);animation:sk-breath 2.4s ease-in-out backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-eve>.sk-dial{--ds:58px;--ha:175deg;--h0:110deg;filter:drop-shadow(0 0 8px rgb(242 227 180 / .55))}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-eve>.sk-dial::after{width:2.5px;animation:sk-hand 1.6s cubic-bezier(.2,.8,.2,1) .2s backwards,sk-tick .45s ease-in-out 1.9s 2}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-eve .sk-x{display:grid;justify-items:start;row-gap:3px;min-width:0}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-eve .sk-k{font-size:12px;letter-spacing:.42em}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-eve .sk-k::before{content:"将临"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-eve .sk-k::after{content:"THE HOUR APPROACHES"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-eve b.sk-n{font-family:var(--fm-serif,serif);font-size:23px!important;font-weight:800!important;line-height:1.35;letter-spacing:.2em;color:#fff!important;
+  text-shadow:0 0 16px rgb(242 227 180 / .55),0 2px 4px rgb(0 0 0 / .6);animation:sk-ink .9s cubic-bezier(.2,.7,.2,1) .5s backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-eve .sk-y{font:600 12px/1.6 ui-sans-serif,system-ui,sans-serif;letter-spacing:.2em;color:color-mix(in srgb,var(--sc) 80%,#fff)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-eve :is(.sk-y,.sk-d):empty{display:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-eve .sk-d{font-family:var(--fm-serif,serif);font-size:14.5px;line-height:1.7;letter-spacing:.04em;color:#ece5d4;animation:sk-rise .6s ease-out 1s backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-last{margin-top:6px;padding:1px 12px 2px;border-radius:99px;font-size:11.5px;letter-spacing:.14em;color:#12111f;background:var(--sc);animation:sk-rise .5s ease-out 1.4s backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-eve .sk-last::before{content:"要改它，就在这一刻"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-eve.sk-fork{--sc:#8fc4ff;background:linear-gradient(90deg,#131b2e 0,#0e1220 60%,#0a0b14 100%);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 50%,transparent),inset 0 0 60px rgb(143 196 255 / .08),0 10px 28px rgb(0 0 0 / .42)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fork .sk-halo{background:radial-gradient(circle,rgb(143 196 255 / .22),transparent 66%)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-wv{display:block;width:52px;height:52px;background:var(--sc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M2 7.2c2.5-2.6 5-2.6 7.5 0s5 2.6 7.5 0 3.3-1.9 5-1.9'/%3E%3Cpath d='M2 12.7c2.5-2.6 5-2.6 7.5 0s5 2.6 7.5 0 3.3-1.9 5-1.9'/%3E%3Cpath d='M2 18.2c2.5-2.6 5-2.6 7.5 0s5 2.6 7.5 0 3.3-1.9 5-1.9'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M2 7.2c2.5-2.6 5-2.6 7.5 0s5 2.6 7.5 0 3.3-1.9 5-1.9'/%3E%3Cpath d='M2 12.7c2.5-2.6 5-2.6 7.5 0s5 2.6 7.5 0 3.3-1.9 5-1.9'/%3E%3Cpath d='M2 18.2c2.5-2.6 5-2.6 7.5 0s5 2.6 7.5 0 3.3-1.9 5-1.9'/%3E%3C/svg%3E") center/contain no-repeat;animation:sk-rise .6s ease-out .2s backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fork .sk-k::before{content:"分歧"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fork .sk-k::after{content:"DIVERGENCE"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fork b.sk-n{text-shadow:0 0 16px rgb(143 196 255 / .5),0 2px 4px rgb(0 0 0 / .6)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fork .sk-last::before{content:"这一步掰得动"}
+/* 分支的记号：直冲时刻的金色刻盘，掰得动大势的蓝色浪纹，末尾一枚小签 */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-choices li.sk-opt[data-sk="刻"]{--oc:#f2c96b}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-choices li.sk-opt[data-sk="势"]{--oc:#8fc4ff}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-choices li.sk-opt{border-color:color-mix(in srgb,var(--oc) 70%,transparent);box-shadow:inset 3px 0 0 var(--oc),0 0 14px color-mix(in srgb,var(--oc) 22%,transparent)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-choices li.sk-opt::before{width:16px;height:16px;background:var(--oc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.6' stroke-dasharray='1.1 2.9'/%3E%3Cpath d='M12 12V4.6'/%3E%3Ccircle cx='12' cy='12' r='1.7' fill='black' stroke='none'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.6' stroke-dasharray='1.1 2.9'/%3E%3Cpath d='M12 12V4.6'/%3E%3Ccircle cx='12' cy='12' r='1.7' fill='black' stroke='none'/%3E%3C/svg%3E") center/contain no-repeat}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-choices li.sk-opt[data-sk="势"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M2 7.2c2.5-2.6 5-2.6 7.5 0s5 2.6 7.5 0 3.3-1.9 5-1.9'/%3E%3Cpath d='M2 12.7c2.5-2.6 5-2.6 7.5 0s5 2.6 7.5 0 3.3-1.9 5-1.9'/%3E%3Cpath d='M2 18.2c2.5-2.6 5-2.6 7.5 0s5 2.6 7.5 0 3.3-1.9 5-1.9'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M2 7.2c2.5-2.6 5-2.6 7.5 0s5 2.6 7.5 0 3.3-1.9 5-1.9'/%3E%3Cpath d='M2 12.7c2.5-2.6 5-2.6 7.5 0s5 2.6 7.5 0 3.3-1.9 5-1.9'/%3E%3Cpath d='M2 18.2c2.5-2.6 5-2.6 7.5 0s5 2.6 7.5 0 3.3-1.9 5-1.9'/%3E%3C/svg%3E")}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-choices li.sk-opt::after{content:"改刻";flex:none;padding:0 8px 1px;border-radius:99px;font:700 11px/1.6 ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;color:#10111c;background:var(--oc)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-choices li.sk-opt[data-sk="势"]::after{content:"大势"}
+/* ---------- 世界线的册子：记忆页里的一类，和【世界线】那一轮 ----------
+   一行一张小牌。底色是这一种的颜色淡淡地垫一层，字用这一页自己的墨色，深色浅色的页上都看得清。
+   改写紫红、补位青（都是刻盘）、大势蓝（三道浪）、涟漪灰蓝（几圈水纹）。牌上的刻盘不转。 */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer :is(.sk-wl,.sk-plate,.sk-none) :is(i,em,b,small,span,time){font-style:normal;text-decoration:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-wl{--sc:#9fb6d8;position:relative;order:44;display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:10px;align-items:start;margin:0 0 8px;padding:8px 14px 9px 11px;border-radius:4px 12px 12px 4px;
+  font-size:13.5px;line-height:1.7;text-indent:0;text-align:left;color:var(--fm-ink,inherit);background:linear-gradient(100deg,color-mix(in srgb,var(--sc) 17%,transparent),color-mix(in srgb,var(--sc) 4%,transparent) 85%);
+  box-shadow:inset 3px 0 0 var(--sc),inset 0 0 0 1px color-mix(in srgb,var(--sc) 30%,transparent);counter-increment:ma skw skz}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-wl[data-t="改写"]{--sc:#e58cff;order:41;counter-increment:ma skw skx}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-wl[data-t="补位"]{--sc:#7fd6c8;order:42;counter-increment:ma skw skx}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-wl[data-t="大势"]{--sc:#8fc4ff;order:43;counter-increment:ma skw sky}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-wl[data-t="早先"]{order:45;opacity:.82}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-wl>.sk-wi{--ds:26px;grid-row:1 / span 2;margin-top:2px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-wl .sk-dial::after{animation:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-wl[data-t="改写"] .sk-wi{--ha:196.4deg}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-wl[data-t="补位"] .sk-wi{--ha:180deg}
+/* 大势：三道浪 */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-wl[data-t="大势"] .sk-wi::before{border-radius:0;background:var(--sc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M2 7.2c2.5-2.6 5-2.6 7.5 0s5 2.6 7.5 0 3.3-1.9 5-1.9'/%3E%3Cpath d='M2 12.7c2.5-2.6 5-2.6 7.5 0s5 2.6 7.5 0 3.3-1.9 5-1.9'/%3E%3Cpath d='M2 18.2c2.5-2.6 5-2.6 7.5 0s5 2.6 7.5 0 3.3-1.9 5-1.9'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M2 7.2c2.5-2.6 5-2.6 7.5 0s5 2.6 7.5 0 3.3-1.9 5-1.9'/%3E%3Cpath d='M2 12.7c2.5-2.6 5-2.6 7.5 0s5 2.6 7.5 0 3.3-1.9 5-1.9'/%3E%3Cpath d='M2 18.2c2.5-2.6 5-2.6 7.5 0s5 2.6 7.5 0 3.3-1.9 5-1.9'/%3E%3C/svg%3E") center/contain no-repeat}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-wl[data-t="大势"] .sk-wi::after{display:none}
+/* 涟漪：几圈水纹 */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-wl:is([data-t="涟漪"],[data-t="早先"]) .sk-wi::before{-webkit-mask-image:none;mask-image:none;
+  background:radial-gradient(circle,var(--sc) 0 8%,transparent 9% 27%,var(--sc) 28% 33%,transparent 34% 52%,color-mix(in srgb,var(--sc) 70%,transparent) 53% 57%,transparent 58% 78%,color-mix(in srgb,var(--sc) 38%,transparent) 79% 82%,transparent 83%)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-wl:is([data-t="涟漪"],[data-t="早先"]) .sk-wi::after{display:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-wh{grid-column:2;display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 9px;min-width:0}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-wt{flex:none;padding:0 8px 1px;border-radius:4px;font:700 11px/1.65 ui-sans-serif,system-ui,sans-serif;letter-spacing:.14em;color:#10111c;background:var(--sc)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-wl[data-t="改写"] .sk-wt::before{content:"时刻 · 改写"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-wl[data-t="补位"] .sk-wt::before{content:"时刻 · 补位"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-wl[data-t="大势"] .sk-wt::before{content:"大势"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-wl[data-t="涟漪"] .sk-wt::before{content:"涟漪"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-wl[data-t="早先"] .sk-wt::before{content:"早先的涟漪"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-wl b.sk-wn{font-family:var(--fm-serif,serif);font-size:14.5px!important;font-weight:700!important;letter-spacing:.06em;color:var(--fm-head,inherit)!important}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-ww{margin-left:auto;font-size:11.5px;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--fm-ink2,inherit);opacity:.9}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer :is(.sk-wn,.sk-ww):empty{display:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-wd{grid-column:2;display:block;min-width:0;margin-top:1px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-wl:is([data-t="涟漪"],[data-t="早先"]){padding-top:6px;padding-bottom:7px;margin-bottom:6px;font-size:13px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-wl:is([data-t="涟漪"],[data-t="早先"]) b.sk-wn{font-size:13.5px!important}
+/* 记忆页：筛选钮、分组题头、计数。没有这一类的行时钮和题头都不出（钮本来就只在有行时才添） */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer :is(.sz-mt,.sz-mh)[data-k="世界线"]{--mc:#c9b3ff}
+/* 筛选钮：一整条，排在那一排底下。右边是时刻、大势、涟漪各几行 */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-mt[data-k="世界线"]{grid-column:1 / -1;display:flex;align-items:center;gap:9px;padding:6px 12px 6px 9px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-mt[data-k="世界线"]>.sk-dial{--ds:26px;--sc:var(--mc);--ha:196.4deg;filter:drop-shadow(0 2px 4px rgb(0 0 0 / .4))}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-mt[data-k="世界线"]>em{font-size:20px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-mt[data-k="世界线"]>b{font-size:12px!important;letter-spacing:.16em}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-tb{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 6px;margin-left:auto;font-size:11.5px;line-height:1.6;color:var(--fm-ink,inherit)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-tb>i{--c:#9fb6d8;font-style:normal;padding:0 9px 1px;border-radius:99px;white-space:nowrap;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-tb>i:nth-child(1){--c:#e58cff}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-tb>i:nth-child(2){--c:#8fc4ff}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-tb>i:nth-child(1)::before{content:"时刻 " counter(skx)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-tb>i:nth-child(2)::before{content:"大势 " counter(sky)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-tb>i:nth-child(3)::before{content:"涟漪 " counter(skz)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-mt[data-k="世界线"]>.sk-dial::after,.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-mh[data-k="世界线"]>.sk-dial::after{animation:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-mh[data-k="世界线"]{order:40}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-mh[data-k="世界线"]>.sk-dial{--ds:22px;--sc:var(--mc);--ha:196.4deg}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-mh[data-k="世界线"]>small{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:11.5px;letter-spacing:.06em;color:var(--fm-ink2,inherit)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-mh[data-k="世界线"]>small::before{content:"这一局跟正史岔开的地方"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-mt[data-k="世界线"]>em::before,.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-mh[data-k="世界线"]>em::before{content:counter(skw)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-mm[data-k="世界线"]:not(.sk-wl){order:46}
+.custom-styles .p-mem:not(:has(.sk-wl)) :is(.sz-mt,.sz-mh)[data-k="世界线"]{display:none!important}
+.custom-styles .p-mem:has(.sz-mt[data-k="世界线"] input:checked) .sz-mm:not([data-k="世界线"]){position:absolute;visibility:hidden}
+.custom-styles .p-mem:has(.sz-mt[data-k="世界线"] input:checked) .sz-mh:not([data-k="世界线"]){display:none!important}
+/* 【世界线】那一轮：一张刻盘的大牌（这一纪几处时刻，亮着的是过了的），底下一行一张 */
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-wl.sk-fl{order:0;counter-increment:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-plate{--sc:#f2e3b4;position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:4px 0 14px;padding:16px 20px;border-radius:8px;text-indent:0;text-align:left;color:#efe9da;
+  background:radial-gradient(ellipse 90% 140% at 0 0,#2b2642 0,#13121f 55%,#0a0a13 100%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 50%,transparent),inset 0 0 50px rgb(242 227 180 / .08),0 10px 28px rgb(0 0 0 / .4);
+  animation:sk-rise .5s ease-out backwards}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-big{position:relative;flex:none;display:grid;place-items:center;width:92px;height:92px;border-radius:50%;filter:drop-shadow(0 0 9px rgb(242 227 180 / .45))}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-big>:is(.sk-bd,.sk-bl){position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from -1.6deg,var(--sc) 0 3.2deg,transparent 3.2deg calc(360deg / var(--n,22)))}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-big>.sk-bd{opacity:.2}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-big>.sk-bl{-webkit-mask-image:conic-gradient(from -1.6deg,#000 0 calc(360deg * var(--p,0) / var(--n,22)),transparent 0);mask-image:conic-gradient(from -1.6deg,#000 0 calc(360deg * var(--p,0) / var(--n,22)),transparent 0)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-big>.sk-bf{position:absolute;inset:15%;border-radius:50%;background:radial-gradient(circle at 50% 30%,#2a2640,#0c0c16 78%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 45%,transparent)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-big::after{content:"";position:absolute;left:50%;top:50%;width:2px;height:46%;margin-left:-1px;border-radius:2px;transform-origin:50% 0;transform:rotate(calc(180deg + 360deg * var(--p,0) / var(--n,22)));
+  background:linear-gradient(180deg,transparent 0 62%,var(--sc) 62%);box-shadow:0 0 6px var(--sc)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-big b.sk-bn{position:relative;font-family:var(--fm-serif,serif);font-size:26px!important;font-weight:800!important;line-height:1;color:#fff!important;text-shadow:0 0 12px rgb(242 227 180 / .5)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-bn small{margin-left:2px;font-size:13px;font-weight:600;color:color-mix(in srgb,var(--sc) 80%,#fff)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-bn small::before{content:"/"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-px{flex:1 1 200px;display:grid;row-gap:4px;min-width:0}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-plate .sk-k::before{content:"世界线"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-plate .sk-k::after{content:"WORLD LINE"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-plate b.sk-pn{font-family:var(--fm-serif,serif);font-size:21px!important;font-weight:800!important;line-height:1.35;letter-spacing:.2em;color:#fff!important}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-ps{display:flex;flex-wrap:wrap;gap:5px 8px;margin-top:3px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-ps>i{padding:1px 10px 2px;border-radius:99px;font-size:12px;letter-spacing:.08em;color:#e6e0d0;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 40%,transparent)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-ps>i b{margin:0 3px;font-size:13.5px!important;font-weight:800!important;color:var(--sc)!important}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-s1::before{content:"这一纪"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-s1::after{content:"处时刻"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-s2::before{content:"过了"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-s2::after{content:"处"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-s3::before{content:"你改写了"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-s3::after{content:"处"}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-s3:not([data-c="0"]){color:#10111c;background:#e58cff;box-shadow:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-s3:not([data-c="0"]) b{color:#10111c!important}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-plate0 .sk-dial{--ds:44px;--ha:180deg}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-none{--sc:#8f98aa;display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px 14px 8px 11px;border-radius:4px 12px 12px 4px;font-size:13.5px;text-indent:0;color:var(--fm-ink2,inherit);
+  box-shadow:inset 3px 0 0 var(--sc),inset 0 0 0 1px color-mix(in srgb,var(--sc) 30%,transparent)}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-none .sk-dial{--ds:24px;--ha:196.4deg}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-none .sk-dial::after{animation:none}
+/* 扩展页被搬空了，页签藏起来；没有正文的回复，这一块留在扩展页，本体那一层不排格子 */
+/* 12-07 原来只看扩展页里还有没有别的模组的块；模组的行后头跟着一段话、相遇日记留在扩展页时，页签藏了那些字就点不到了。改成扩展页里一样东西都不剩才藏 */
+.custom-styles .rili-markdown-renderer:has(.sz-prose > .sk-box):not(:has(.p-mod .sz-pane-body > *)) .sz-tab.t-mod{display:none!important}
+.custom-styles .p-mod .sz-mods[data-k="时刻"]{display:block}
+@media (prefers-reduced-motion:reduce){.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer :is(.sk-box *,.sk-box *::before,.sk-box *::after,.sk-eve,.sk-eve *,.sk-eve *::before,.sk-eve *::after){animation:none!important}}
+@media (max-width:639px){
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer :is(.sk-omen,.sk-past,.sk-line){margin:5px 0;padding:6px 10px 6px 9px;gap:3px 8px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-dial{--ds:26px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer :is(.sk-omen,.sk-past) b.sk-n{font-size:14.5px!important}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer :is(.sk-omen,.sk-past) .sk-d{flex-basis:100%;font-size:13px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fall{margin:8px 0 12px;padding:18px 12px 16px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fall .sk-dial{--ds:50px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fall .sk-x::before{top:18px;width:50px;height:50px;margin-left:-25px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fall b.sk-n{font-size:22px!important;letter-spacing:.16em;padding-left:.16em}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-fall .sk-d{font-size:13.5px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-beam{width:130px;margin-left:-65px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-wl{grid-template-columns:22px minmax(0,1fr);column-gap:8px;padding:7px 10px 8px 9px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-wl>.sk-wi{--ds:22px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-ww{flex-basis:100%;margin-left:0}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sz-mh[data-k="世界线"]>small{display:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-plate{gap:10px 14px;padding:14px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-big{width:76px;height:76px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-big b.sk-bn{font-size:22px!important}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-plate b.sk-pn{font-size:18px!important;letter-spacing:.14em}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-eve{column-gap:12px;margin:14px 0 12px;padding:15px 12px 15px 11px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-eve>.sk-dial{--ds:44px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-wv{width:42px;height:42px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-halo{width:104px;height:104px;margin-top:-52px;left:-8px}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-eve .sk-k{letter-spacing:.3em}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-eve .sk-k::after{display:none}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-eve b.sk-n{font-size:19px!important;letter-spacing:.14em}
+.custom-styles .rili-markdown-renderer.rili-markdown-renderer.rili-markdown-renderer .sk-eve .sk-d{font-size:13.5px}
+}
