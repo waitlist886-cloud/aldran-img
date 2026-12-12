@@ -1,0 +1,246 @@
+/* 结算（模组）：正文底下一张结算卡（题头徽画、按人的成长、所得、别的几样），正文里的装备说明画成器物卡。底色借大框那一纪的夜色，金线跟着纪走 */
+.custom-styles .js-box.js-box.js-box{--js-ic:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fa66f7043a5cbac2f72ca36acc2f3affe8fd4f67/js_icons.webp");--js-gold:#ecc978;--js-gold2:#fff2c9;--js-ink:#ece6d6;--js-ink2:#aaa5b8;--js-line:color-mix(in srgb,var(--fm-acc2,#f0d48c) 26%,transparent);
+  position:relative;display:flex;flex-direction:column;margin:28px 0 16px;border-radius:14px;overflow:hidden;color:var(--js-ink);font-size:13px;line-height:1.5;text-align:left;text-indent:0;
+  background:radial-gradient(120% 70% at 88% 0%,color-mix(in srgb,var(--fm-acc2,#f0d48c) 15%,transparent),transparent 62%),radial-gradient(90% 60% at 0% 100%,rgba(90,110,255,.09),transparent 70%),var(--fm-base,linear-gradient(180deg,#0d0d2a,#08081c));
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--fm-acc2,#f0d48c) 58%,transparent),inset 0 0 0 4px rgba(255,255,255,.03),inset 0 0 0 5px color-mix(in srgb,var(--fm-acc2,#f0d48c) 16%,transparent),0 14px 34px rgba(0,0,0,.42);
+  animation:js-in .5s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes js-in{from{opacity:0;transform:translateY(12px)}}
+@keyframes js-fill{from{transform:scaleX(0)}}
+@keyframes js-pop{from{opacity:0;transform:scale(.86)}}
+@keyframes js-shine{from{transform:translateX(-130%)}}
+.custom-styles .js-box.js-box.js-box :is(i,em,u,b,small,span){font-style:normal;text-decoration:none}
+.custom-styles .js-box.js-box.js-box .js-why{flex:1 1 100%;min-width:0;font-size:12px;line-height:1.55;color:var(--js-ink2);letter-spacing:.02em}
+.custom-styles .js-box.js-box.js-box .js-why:empty{display:none}
+/* 没写题的时候垫一行小题头 */
+.custom-styles .js-box.js-box.js-box:not(:has(.js-head))::before{content:"结　算";order:0;padding:10px 22px 9px;font-family:var(--fm-serif,serif);font-size:13.5px;font-weight:800;letter-spacing:.4em;color:var(--js-gold);
+  border-bottom:1px solid var(--js-line);background:linear-gradient(90deg,rgba(0,0,0,.3),transparent 70%)}
+/* 题头：左边三行字，右边一枚徽画（四周淡出去，哪一纪的底色都接得上） */
+.custom-styles .js-box.js-box.js-box .js-head{order:0;position:relative;display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:134px;padding:18px 196px 17px 26px;overflow:hidden;
+  border-bottom:1px solid var(--js-line);background:linear-gradient(90deg,rgba(0,0,0,.36),rgba(0,0,0,.1) 58%,transparent);--js-em:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fa66f7043a5cbac2f72ca36acc2f3affe8fd4f67/js_explore.webp");--js-en:"RESULT"}
+.custom-styles .js-box.js-box.js-box .js-head::before{content:"";position:absolute;right:-6px;top:50%;width:198px;height:198px;transform:translateY(-50%);background:var(--js-em) 50% 50%/cover no-repeat;
+  -webkit-mask:radial-gradient(closest-side,#000 62%,transparent 99%);mask:radial-gradient(closest-side,#000 62%,transparent 99%);pointer-events:none}
+.custom-styles .js-box.js-box.js-box .js-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--js-gold) 16%,var(--js-gold2) 50%,var(--js-gold) 84%,transparent);opacity:.7}
+.custom-styles .js-box.js-box.js-box .js-head b.js-hk{position:relative;font-family:var(--fm-serif,serif);font-size:25px!important;font-weight:800!important;line-height:1.25;letter-spacing:.3em;color:var(--js-gold2)!important;
+  background:linear-gradient(180deg,#fff8de 12%,#f1cf7c 55%,#c9963a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 5px rgba(0,0,0,.65))}
+.custom-styles .js-box.js-box.js-box .js-head b.js-hk::after{content:var(--js-en);display:block;margin-top:1px;font:700 10px/1.5 ui-sans-serif,system-ui,sans-serif;letter-spacing:.46em;-webkit-text-fill-color:color-mix(in srgb,var(--js-gold) 78%,transparent)}
+.custom-styles .js-box.js-box.js-box .js-ht{position:relative;margin-top:3px;font-family:var(--fm-serif,serif);font-size:15px;font-weight:600;letter-spacing:.06em;color:#f6f0e0;text-shadow:0 1px 6px rgba(0,0,0,.75)}
+.custom-styles .js-box.js-box.js-box .js-hc{position:relative;font-size:12.5px;color:#c3bdcb;letter-spacing:.03em;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.custom-styles .js-box.js-box.js-box .js-ht:empty,.custom-styles .js-box.js-box.js-box .js-hc:empty{display:none}
+.custom-styles .js-box.js-box.js-box .js-head:is([data-k*="胜"],[data-k*="战"],[data-k*="讨伐"],[data-k*="击破"],[data-k*="击退"],[data-k*="斩"]){--js-em:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fa66f7043a5cbac2f72ca36acc2f3affe8fd4f67/js_win.webp");--js-en:"VICTORY"}
+.custom-styles .js-box.js-box.js-box .js-head:is([data-k*="委托"],[data-k*="任务"],[data-k*="交付"],[data-k*="护送"]){--js-em:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fa66f7043a5cbac2f72ca36acc2f3affe8fd4f67/js_quest.webp");--js-en:"QUEST CLEAR"}
+.custom-styles .js-box.js-box.js-box .js-head:is([data-k*="探索"],[data-k*="所得"],[data-k*="发现"],[data-k*="搜"],[data-k*="开箱"],[data-k*="寻获"]){--js-em:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fa66f7043a5cbac2f72ca36acc2f3affe8fd4f67/js_explore.webp");--js-en:"DISCOVERY"}
+.custom-styles .js-box.js-box.js-box .js-head:is([data-k*="修行"],[data-k*="锻"],[data-k*="训练"],[data-k*="成长"],[data-k*="领悟"],[data-k*="研习"],[data-k*="学"]){--js-em:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fa66f7043a5cbac2f72ca36acc2f3affe8fd4f67/js_train.webp");--js-en:"GROWTH"}
+.custom-styles .js-box.js-box.js-box .js-head:is([data-k*="突破"],[data-k*="晋阶"],[data-k*="升华"],[data-k*="觉醒"],[data-k*="就职"],[data-k*="转职"]){--js-em:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fa66f7043a5cbac2f72ca36acc2f3affe8fd4f67/js_break.webp");--js-en:"BREAKTHROUGH"}
+.custom-styles .js-box.js-box.js-box .js-head:is([data-k*="休整"],[data-k*="歇"],[data-k*="睡"],[data-k*="宿"],[data-k*="扎营"],[data-k*="整备"]){--js-em:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fa66f7043a5cbac2f72ca36acc2f3affe8fd4f67/js_rest.webp");--js-en:"REST"}
+.custom-styles .js-box.js-box.js-box .js-head:is([data-k*="败"],[data-k*="撤"],[data-k*="失利"],[data-k*="逃"],[data-k*="溃"]){--js-em:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fa66f7043a5cbac2f72ca36acc2f3affe8fd4f67/js_lose.webp");--js-en:"RETREAT"}
+/* 一个人一张卡：左边头像（借本体的立绘表，没有立绘垫名字头一个字），右边名字，底下一行一样 */
+.custom-styles .js-box.js-box.js-box .js-p.jg-w{order:10;display:grid;grid-template-columns:50px minmax(0,1fr);grid-template-rows:none;grid-auto-rows:auto;column-gap:14px;row-gap:7px;align-content:start;align-items:center;min-width:0;
+  padding:15px 22px 15px 20px;border-bottom:1px dashed var(--js-line);text-align:left;animation:none}
+.custom-styles .js-box.js-box.js-box .js-p .jg-av{grid-column:1;grid-row:1 / span 2;align-self:start;width:48px;height:48px;
+  background:var(--face, none) calc(var(--fx, 0) * 50%) calc(var(--fy, 0) * 50%)/var(--fsz, 300% 300%) no-repeat,radial-gradient(circle at 50% 28%,#34326c,#15132f);box-shadow:0 0 0 2px #14122e,0 0 0 3.5px color-mix(in srgb,var(--js-gold) 85%,transparent),0 4px 10px rgba(0,0,0,.5)}
+.custom-styles .js-box.js-box.js-box .js-p .jg-av::before{font-size:20px;color:var(--js-gold2)}
+.custom-styles .js-box.js-box.js-box .js-p.jg-w b.js-n{grid-column:2;grid-row:auto;align-self:center;display:block;min-width:0;margin:0;font-family:var(--fm-serif,serif);font-size:15.5px!important;font-weight:700!important;line-height:1.4;letter-spacing:.05em;
+  color:#f6ecd2!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.custom-styles .js-box.js-box.js-box .js-r{grid-column:2;position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;min-width:0}
+.custom-styles .js-box.js-box.js-box .js-p .js-r b.js-rk{display:inline-flex;align-items:center;gap:6px;flex:none;min-width:0;margin:0;font-family:inherit;font-size:11px!important;font-weight:800!important;line-height:1.4;letter-spacing:.14em;color:var(--js-gold)!important;white-space:nowrap;overflow:visible}
+.custom-styles .js-box.js-box.js-box .js-r b.js-rk::before{content:"";flex:none;width:20px;height:20px;background:var(--js-ic) calc(var(--i,0) * 100% / 23) 0/2400% 100% no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+/* 经验条 */
+.custom-styles .js-box.js-box.js-box .js-xp b.js-rk{min-width:62px}
+.custom-styles .js-box.js-box.js-box .js-bar{flex:1 1 150px;height:9px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 2px 3px rgba(0,0,0,.5)}
+.custom-styles .js-box.js-box.js-box .js-bar>i{display:block;height:100%;width:calc(var(--v) / var(--m) * 100%);max-width:100%;border-radius:inherit;background:linear-gradient(90deg,#a9792a,#f0cf7b 62%,#fff6d8);box-shadow:0 0 10px rgba(243,210,127,.55);
+  transform-origin:0 50%;animation:js-fill 1.1s cubic-bezier(.2,.8,.2,1) .3s backwards}
+.custom-styles .js-box.js-box.js-box .js-add{flex:none;font-family:var(--fm-serif,serif);font-size:16px;font-weight:800;letter-spacing:.02em;color:#ffe9a8;text-shadow:0 0 10px rgba(243,210,127,.55)}
+.custom-styles .js-box.js-box.js-box .js-num{flex:none;font-size:11.5px;color:var(--js-ink2);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.custom-styles .js-box.js-box.js-box .js-yl{--i:17}
+.custom-styles .js-box.js-box.js-box .js-yl .js-add{color:#b8ecc6;text-shadow:0 0 10px rgba(120,220,150,.4)}
+.custom-styles .js-box.js-box.js-box .js-yl .js-add::after{content:" 待结";font-family:inherit;font-size:10.5px;font-weight:600;color:var(--js-ink2);letter-spacing:.1em}
+/* 升级：一条金带，数字放大，扫一道光 */
+.custom-styles .js-box.js-box.js-box .js-lv,.custom-styles .js-box.js-box.js-box .js-bk{--i:1;padding:8px 14px 8px 10px;border-radius:10px;overflow:hidden;background:linear-gradient(90deg,rgba(243,210,127,.24),rgba(243,210,127,.07) 62%,transparent);box-shadow:inset 0 0 0 1px rgba(243,210,127,.38)}
+.custom-styles .js-box.js-box.js-box .js-lv::after,.custom-styles .js-box.js-box.js-box .js-bk::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 32%,rgba(255,255,255,.38) 50%,transparent 68%);transform:translateX(130%);animation:js-shine 1.3s ease-out .65s backwards;pointer-events:none}
+.custom-styles .js-box.js-box.js-box .js-p .js-lv b.js-rk,.custom-styles .js-box.js-box.js-box .js-p .js-bk b.js-rk{padding:3px 11px 3px 6px;border-radius:7px;font-size:11.5px!important;letter-spacing:.2em;color:#231a04!important;background:linear-gradient(180deg,#fff3c6,#e3b24e);box-shadow:0 0 14px rgba(243,210,127,.55),inset 0 -1px 0 rgba(120,80,10,.4)}
+.custom-styles .js-box.js-box.js-box .js-from{font-family:var(--fm-serif,serif);font-size:16px;color:#cfc8b6}
+.custom-styles .js-box.js-box.js-box .js-from::after{content:"▸";margin:0 2px 0 9px;font-size:.8em;color:var(--js-gold)}
+.custom-styles .js-box.js-box.js-box .js-from:empty{display:none}
+.custom-styles .js-box.js-box.js-box .js-to{font-family:var(--fm-serif,serif);font-size:24px;font-weight:800;line-height:1.1;color:#fff3cc;text-shadow:0 0 14px rgba(243,210,127,.7)}
+.custom-styles .js-box.js-box.js-box .js-lv .js-from::before{content:"LVL ";font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.12em;color:var(--js-ink2)}
+.custom-styles .js-box.js-box.js-box .js-lv .js-why,.custom-styles .js-box.js-box.js-box .js-bk .js-why{flex:1 1 180px;color:#d8d0bd}
+.custom-styles .js-box.js-box.js-box .js-lv.js-gh .js-from::before{content:none}
+.custom-styles .js-box.js-box.js-box .js-bk{--i:20;background:linear-gradient(90deg,rgba(190,170,255,.26),rgba(243,210,127,.16) 50%,transparent);box-shadow:inset 0 0 0 1px rgba(214,196,255,.5),0 0 18px rgba(170,150,255,.18)}
+.custom-styles .js-box.js-box.js-box .js-bk .js-from{font-size:14.5px}
+.custom-styles .js-box.js-box.js-box .js-bk .js-to{font-size:19px;letter-spacing:.06em}
+/* 属性：一项一枚小签 */
+.custom-styles .js-box.js-box.js-box .js-at{gap:6px 8px;font-size:12px;color:var(--js-ink2)}
+.custom-styles .js-box.js-box.js-box .js-a{--ak:var(--js-gold);display:inline-flex;align-items:center;gap:6px;padding:3px 11px 3px 5px;border-radius:99px;font-size:12.5px;line-height:1.4;color:var(--js-ink);background:color-mix(in srgb,var(--ak) 11%,rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ak) 55%,transparent)}
+.custom-styles .js-box.js-box.js-box .js-a::before{content:"";flex:none;width:20px;height:20px;background:var(--js-ic) calc(var(--i,0) * 100% / 23) 0/2400% 100% no-repeat}
+.custom-styles .js-box.js-box.js-box .js-p .js-a b{margin:0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11.5px!important;font-weight:800!important;line-height:1.4;letter-spacing:.08em;color:var(--ak)!important;overflow:visible}
+.custom-styles .js-box.js-box.js-box .js-a i{color:var(--js-ink2);font-variant-numeric:tabular-nums}
+.custom-styles .js-box.js-box.js-box .js-a i::after{content:"▸";margin-left:6px;font-size:.78em;color:var(--ak)}
+.custom-styles .js-box.js-box.js-box .js-a em{font-weight:800;font-size:13.5px;color:#fff;font-variant-numeric:tabular-nums}
+.custom-styles .js-box.js-box.js-box .js-a u{text-decoration:none;font-size:11.5px;color:var(--js-ink2);margin-left:-2px}
+.custom-styles .js-box.js-box.js-box .js-a u:empty,.custom-styles .js-box.js-box.js-box .js-a small:empty{display:none}
+.custom-styles .js-box.js-box.js-box .js-a small{margin-left:1px;font-size:.8em;font-weight:600;opacity:.72}
+.custom-styles .js-box.js-box.js-box .js-a[data-k="STR"]{--ak:#ff8f73;--i:2}
+.custom-styles .js-box.js-box.js-box .js-a[data-k="DEX"]{--ak:#86d98f;--i:3}
+.custom-styles .js-box.js-box.js-box .js-a[data-k="MANA"]{--ak:#74b6ff;--i:4}
+.custom-styles .js-box.js-box.js-box .js-a[data-k="MIND"]{--ak:#84e4e8;--i:5}
+.custom-styles .js-box.js-box.js-box .js-a[data-k="VGR"]{--ak:#ffb964;--i:6}
+.custom-styles .js-box.js-box.js-box .js-a[data-k="FTH"]{--ak:#ffe394;--i:7}
+/* 技能、技艺：名字、前一档到后一档、五颗点 */
+.custom-styles .js-box.js-box.js-box .js-sk{--i:8;--n:0}
+.custom-styles .js-box.js-box.js-box .js-sk[data-k="技艺"]{--i:9}
+.custom-styles .js-box.js-box.js-box .js-p .js-sk b.js-rk,.custom-styles .js-box.js-box.js-box .js-p .js-g b.js-rk{font-family:var(--fm-serif,serif);font-size:14px!important;font-weight:700!important;letter-spacing:.05em;color:#f6ecd2!important}
+.custom-styles .js-box.js-box.js-box .js-sk .js-from{font-size:12.5px;font-family:inherit}
+.custom-styles .js-box.js-box.js-box .js-sk .js-to{display:inline-flex;align-items:center;gap:9px;font-family:inherit;font-size:14px;color:var(--js-gold2);text-shadow:0 0 10px rgba(243,210,127,.45)}
+.custom-styles .js-box.js-box.js-box .js-sk .js-to::after{content:"";width:58px;height:8px;background:linear-gradient(90deg,var(--js-gold) calc(var(--n) * 20%),rgba(255,255,255,.16) 0);
+  -webkit-mask:radial-gradient(circle 3.6px at 5.8px 50%,#000 96%,transparent) 0 0/11.6px 100% repeat-x;mask:radial-gradient(circle 3.6px at 5.8px 50%,#000 96%,transparent) 0 0/11.6px 100% repeat-x}
+.custom-styles .js-box.js-box.js-box .js-sk[data-to=""] .js-to::after{display:none}
+.custom-styles .js-box.js-box.js-box .js-sk .js-why{flex:1 1 170px}
+.custom-styles .js-box.js-box.js-box .js-sk:is([data-to^="生手"],[data-to^="一阶"],[data-to^="Ⅰ"],[data-to^="1阶"]){--n:1}
+.custom-styles .js-box.js-box.js-box .js-sk:is([data-to^="熟手"],[data-to^="二阶"],[data-to^="Ⅱ"],[data-to^="2阶"]){--n:2}
+.custom-styles .js-box.js-box.js-box .js-sk:is([data-to^="匠人"],[data-to^="三阶"],[data-to^="Ⅲ"],[data-to^="3阶"]){--n:3}
+.custom-styles .js-box.js-box.js-box .js-sk:is([data-to^="名匠"],[data-to^="四阶"],[data-to^="Ⅳ"],[data-to^="4阶"]){--n:4}
+.custom-styles .js-box.js-box.js-box .js-sk:is([data-to^="宗匠"],[data-to^="五阶"],[data-to^="Ⅴ"],[data-to^="5阶"]){--n:5}
+/* 别的按人记的名目：前头一枚小签写名目 */
+.custom-styles .js-box.js-box.js-box .js-g{--i:10;--gk:#8fc1ff}
+.custom-styles .js-box.js-box.js-box .js-g::before{content:attr(data-k);order:-1;flex:none;padding:1px 8px;border-radius:5px;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--gk);background:color-mix(in srgb,var(--gk) 13%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gk) 50%,transparent)}
+.custom-styles .js-box.js-box.js-box .js-g .js-why{flex:1 1 160px}
+.custom-styles .js-box.js-box.js-box .js-g[data-k="习得"]{--i:10;--gk:#8fc1ff}
+.custom-styles .js-box.js-box.js-box .js-g[data-k="领悟"]{--i:10;--gk:#8fc1ff}
+.custom-styles .js-box.js-box.js-box .js-g[data-k="解锁"]{--i:10;--gk:#8fc1ff}
+.custom-styles .js-box.js-box.js-box .js-g[data-k="心得"]{--i:11;--gk:#ffe39a}
+.custom-styles .js-box.js-box.js-box .js-g[data-k="印记"]{--i:12;--gk:#e2a268}
+.custom-styles .js-box.js-box.js-box .js-g[data-k="称号"]{--i:13;--gk:#ffd66e}
+.custom-styles .js-box.js-box.js-box .js-g[data-k="伟业"]{--i:13;--gk:#ffd66e}
+.custom-styles .js-box.js-box.js-box .js-g[data-k="好感"]{--i:14;--gk:#ff9b8a}
+.custom-styles .js-box.js-box.js-box .js-g[data-k="羁绊"]{--i:14;--gk:#ff9b8a}
+.custom-styles .js-box.js-box.js-box .js-g[data-k="历练"]{--i:17;--gk:#9be0b0}
+.custom-styles .js-box.js-box.js-box .js-g[data-k="职业"]{--i:9;--gk:#c9b6ff}
+.custom-styles .js-box.js-box.js-box .js-g[data-k="命星"]{--i:0;--gk:#ffe39a}
+.custom-styles .js-box.js-box.js-box .js-g[data-k="命路"]{--i:20;--gk:#c9b6ff}
+.custom-styles .js-box.js-box.js-box .js-g[data-k="觉醒"]{--i:20;--gk:#c9b6ff}
+.custom-styles .js-box.js-box.js-box .js-g[data-k="契约"]{--i:12;--gk:#e2a268}
+/* 所得：一样一格，品阶的颜色和图标借本体背包那一套 */
+.custom-styles .js-box.js-box.js-box :is(.js-loot,.js-loss){order:20;position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:8px 12px;padding:38px 22px 16px;border-bottom:1px dashed var(--js-line)}
+.custom-styles .js-box.js-box.js-box .js-loss{order:25}
+.custom-styles .js-box.js-box.js-box :is(.js-loot,.js-loss)::before{content:"所　得";position:absolute;left:50px;top:11px;font-family:var(--fm-serif,serif);font-size:12.5px;font-weight:800;line-height:22px;letter-spacing:.3em;color:var(--js-gold)}
+.custom-styles .js-box.js-box.js-box :is(.js-loot,.js-loss)::after{content:"";position:absolute;left:22px;top:11px;width:22px;height:22px;background:var(--js-ic) calc(19 * 100% / 23) 0/2400% 100% no-repeat}
+.custom-styles .js-box.js-box.js-box .js-loss::before{content:"消　耗";color:#c9b9a6}
+.custom-styles .js-box.js-box.js-box .js-loss::after{background-position:calc(18 * 100% / 23) 0}
+.custom-styles .js-box.js-box.js-box :is(.js-le,.js-se,.js-be){display:none}
+.custom-styles .js-box.js-box.js-box :is(.js-it,.js-coin){--q:#8fa0b3;position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:11px;align-items:center;align-content:center;min-width:0;padding:6px 12px 6px 6px;border-radius:11px;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--q) 17%,transparent),rgba(255,255,255,.03) 70%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--q) 42%,transparent);animation:js-pop .4s cubic-bezier(.2,.9,.3,1.2) calc(.25s + var(--d,0) * .07s) backwards}
+.custom-styles .js-box.js-box.js-box .js-pad{grid-column:1;grid-row:1 / span 3;display:grid;place-items:center;width:44px;height:44px;border-radius:9px;background:radial-gradient(circle at 50% 32%,color-mix(in srgb,var(--q) 34%,#1b1938),#0c0b20);
+  box-shadow:inset 0 0 0 1.5px var(--q),0 0 10px color-mix(in srgb,var(--q) 32%,transparent)}
+.custom-styles .js-box.js-box.js-box .js-pad .sz-ic{display:block;width:36px;height:36px;margin:0}
+.custom-styles .js-box.js-box.js-box .js-ct{position:absolute;left:30px;top:32px;min-width:20px;padding:0 5px;border-radius:99px;font-size:10.5px;font-weight:800;line-height:16px;text-align:center;color:#fff;background:#14122e;box-shadow:0 0 0 1px var(--q)}
+.custom-styles .js-box.js-box.js-box .js-ct::before{content:"×"}
+.custom-styles .js-box.js-box.js-box .js-ct[data-v=""]{display:none}
+.custom-styles .js-box.js-box.js-box b.js-inm{grid-column:2;min-width:0;margin:0;font-family:var(--fm-serif,serif);font-size:13.5px!important;font-weight:700!important;line-height:1.4;letter-spacing:.03em;color:color-mix(in srgb,var(--q) 52%,#fff)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.custom-styles .js-box.js-box.js-box .js-iq{grid-column:2;font-size:11px;line-height:1.4;color:var(--js-ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.custom-styles .js-box.js-box.js-box .js-iq i{margin-right:6px;font-weight:800;letter-spacing:.04em;color:var(--q)}
+.custom-styles .js-box.js-box.js-box .js-iq:empty{display:none}
+.custom-styles .js-box.js-box.js-box :is(.js-it,.js-coin) .js-why{grid-column:2;font-size:11px;line-height:1.45}
+.custom-styles .js-box.js-box.js-box .js-it:is([data-q="Epic"],[data-q="史诗"]){--q:#b687f2}
+.custom-styles .js-box.js-box.js-box .js-it:is([data-q="Legend"],[data-q="传说"]){--q:#f0b84a}
+.custom-styles .js-box.js-box.js-box .js-it:is([data-q="Unique"],[data-q="唯一"]){--q:#f2685c}
+.custom-styles .js-box.js-box.js-box .js-it:is([data-q="Rare"],[data-q="稀有"]){--q:#5fa8ee}
+.custom-styles .js-box.js-box.js-box .js-it:is([data-q="Legend"],[data-q="传说"],[data-q="Unique"],[data-q="唯一"]) .js-pad{box-shadow:inset 0 0 0 1.5px var(--q),0 0 14px color-mix(in srgb,var(--q) 60%,transparent)}
+.custom-styles .js-box.js-box.js-box :is(.js-loot,.js-loss) > :nth-child(2){--d:1}
+.custom-styles .js-box.js-box.js-box :is(.js-loot,.js-loss) > :nth-child(3){--d:2}
+.custom-styles .js-box.js-box.js-box :is(.js-loot,.js-loss) > :nth-child(4){--d:3}
+.custom-styles .js-box.js-box.js-box :is(.js-loot,.js-loss) > :nth-child(5){--d:4}
+.custom-styles .js-box.js-box.js-box :is(.js-loot,.js-loss) > :nth-child(6){--d:5}
+.custom-styles .js-box.js-box.js-box :is(.js-loot,.js-loss) > :nth-child(7){--d:6}
+.custom-styles .js-box.js-box.js-box :is(.js-loot,.js-loss) > :nth-child(8){--d:7}
+.custom-styles .js-box.js-box.js-box :is(.js-loot,.js-loss) > :nth-child(9){--d:8}
+.custom-styles .js-box.js-box.js-box :is(.js-loot,.js-loss) > :nth-child(10){--d:9}
+.custom-styles .js-box.js-box.js-box :is(.js-loot,.js-loss) > :nth-child(11){--d:10}
+.custom-styles .js-box.js-box.js-box :is(.js-loot,.js-loss) > :nth-child(12){--d:11}
+.custom-styles .js-box.js-box.js-box .js-coin{--q:#e8c15a}
+.custom-styles .js-box.js-box.js-box .js-coin .js-pad{background:radial-gradient(circle at 50% 32%,#4a3a12,#14100a)}
+.custom-styles .js-box.js-box.js-box .js-coin .js-pad::before{content:"";width:34px;height:34px;background:var(--js-ic) calc(16 * 100% / 23) 0/2400% 100% no-repeat}
+.custom-styles .js-box.js-box.js-box .js-coin b.js-inm{font-size:15px!important;color:#ffe9a8!important;letter-spacing:.04em}
+.custom-styles .js-box.js-box.js-box .js-coin:is([data-s="-"],[data-s="−"],[data-s="－"],[data-s="–"]){--q:#b9856f}
+.custom-styles .js-box.js-box.js-box .js-coin:is([data-s="-"],[data-s="−"],[data-s="－"],[data-s="–"]) b.js-inm{color:#f0b9a4!important}
+.custom-styles .js-box.js-box.js-box .js-loss .js-it{filter:saturate(.55);opacity:.86}
+.custom-styles .js-box.js-box.js-box .js-loss .js-it b.js-inm::before{content:"− "}
+/* 只写了名字的那一格：名字竖着居中 */
+.custom-styles .js-box.js-box.js-box :is(.js-it,.js-coin):has(.js-why:empty):not(:has(.js-iq:not(:empty))) b.js-inm{grid-row:1 / span 3;align-self:center}
+/* 名声、委托这类：一行一条 */
+.custom-styles .js-box.js-box.js-box .js-m{--i:15;order:30;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:9px 22px;border-bottom:1px dashed var(--js-line)}
+.custom-styles .js-box.js-box.js-box .js-m b.js-mk{display:inline-flex;align-items:center;gap:6px;flex:none;margin:0;font-family:var(--fm-serif,serif);font-size:12.5px!important;font-weight:800!important;letter-spacing:.24em;color:var(--js-gold)!important}
+.custom-styles .js-box.js-box.js-box .js-m b.js-mk::before{content:"";flex:none;width:20px;height:20px;background:var(--js-ic) calc(var(--i,0) * 100% / 23) 0/2400% 100% no-repeat}
+.custom-styles .js-box.js-box.js-box .js-mn{font-family:var(--fm-serif,serif);font-size:13.5px;font-weight:600;color:#f6ecd2}
+.custom-styles .js-box.js-box.js-box .js-mv{padding:1px 10px;border-radius:99px;font-size:12.5px;font-weight:800;color:#fff3cc;background:rgba(243,210,127,.14);box-shadow:inset 0 0 0 1px rgba(243,210,127,.4)}
+.custom-styles .js-box.js-box.js-box .js-mv:empty{display:none}
+.custom-styles .js-box.js-box.js-box .js-m .js-why{flex:1 1 200px}
+.custom-styles .js-box.js-box.js-box .js-m0{order:35}
+.custom-styles .js-box.js-box.js-box .js-m[data-k="名声"]{--i:15}
+.custom-styles .js-box.js-box.js-box .js-m[data-k="功勋"]{--i:15}
+.custom-styles .js-box.js-box.js-box .js-m[data-k="信用"]{--i:15}
+.custom-styles .js-box.js-box.js-box .js-m[data-k="声望"]{--i:15}
+.custom-styles .js-box.js-box.js-box .js-m[data-k="委托"]{--i:21}
+.custom-styles .js-box.js-box.js-box .js-m[data-k="任务"]{--i:21}
+.custom-styles .js-box.js-box.js-box .js-m[data-k="通缉"]{--i:23}
+.custom-styles .js-box.js-box.js-box .js-m[data-k="休整"]{--i:22}
+/* 没认出来的行（格子里带了别的标签）：朴素地排在最后 */
+.custom-styles .js-box.js-box.js-box > .sz-card{order:40;margin:6px 22px;opacity:.9}
+.custom-styles .js-box.js-box.js-box > .sz-card .sz-modn{display:none}
+/* 扩展页被搬空了，页签藏起来 */
+/* 12-07 原来只看扩展页里还有没有别的模组的块；模组的行后头跟着一段话、相遇日记留在扩展页时，页签藏了那些字就点不到了。改成扩展页里一样东西都不剩才藏 */
+.custom-styles .rili-markdown-renderer:has(.sz-prose .js-box):not(:has(.p-mod .sz-pane-body > *)) .sz-tab.t-mod{display:none!important}
+/* 没有分支的回复，结算卡留在扩展页：本体那一层不排格子，让卡占满 */
+.custom-styles .p-mod .sz-mods[data-k="结算"]{display:block}
+/* 正文里的装备说明：一张器物卡。在手札页上，颜色跟着这一纪的纸和墨走 */
+.custom-styles .js-gear.js-gear.js-gear{--js-ic:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@fa66f7043a5cbac2f72ca36acc2f3affe8fd4f67/js_icons.webp");--q:#8fa0b3;position:relative;display:block;margin:4px 0 24px;padding:13px 18px 13px 16px;border-radius:12px;text-indent:0;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--q) 15%,transparent),transparent 58%),var(--fm-panel,rgba(255,255,255,.035));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--q) 48%,transparent),inset 3px 0 0 var(--q),0 6px 18px rgba(0,0,0,.22);animation:js-in .45s cubic-bezier(.2,.8,.2,1) backwards}
+.custom-styles .js-gear.js-gear.js-gear:is([data-q="Rare"]){--q:#5fa8ee}
+.custom-styles .js-gear.js-gear.js-gear:is([data-q="Epic"]){--q:#b687f2}
+.custom-styles .js-gear.js-gear.js-gear:is([data-q="Legend"]){--q:#f0b84a}
+.custom-styles .js-gear.js-gear.js-gear:is([data-q="Unique"]){--q:#f2685c}
+.custom-styles .js-gear.js-gear.js-gear :is(i,em,b,small,span){font-style:normal;text-decoration:none}
+.custom-styles .js-gear.js-gear.js-gear .js-gh{display:grid;grid-template-columns:48px minmax(0,1fr) auto;column-gap:13px;row-gap:1px;align-items:center}
+.custom-styles .js-gear.js-gear.js-gear .js-pad{grid-column:1;grid-row:1 / span 2;display:grid;place-items:center;width:48px;height:48px;border-radius:10px;background:radial-gradient(circle at 50% 32%,color-mix(in srgb,var(--q) 34%,#1b1938),#0c0b20);
+  box-shadow:inset 0 0 0 1.5px var(--q),0 0 12px color-mix(in srgb,var(--q) 40%,transparent)}
+.custom-styles .js-gear.js-gear.js-gear .js-pad .sz-ic{display:block;width:40px;height:40px;margin:0}
+.custom-styles .js-gear.js-gear.js-gear b.js-gn{grid-column:2;grid-row:1;min-width:0;font-family:var(--fm-serif,serif);font-size:17px!important;font-weight:700!important;line-height:1.35;letter-spacing:.05em;color:color-mix(in srgb,var(--q) 38%,var(--fm-head,#f2e2b6))!important}
+.custom-styles .js-gear.js-gear.js-gear .js-gq{grid-column:3;grid-row:1;align-self:center;padding:1px 11px;border-radius:99px;font:800 11px/1.6 ui-sans-serif,system-ui,sans-serif;letter-spacing:.1em;color:#fff;background:color-mix(in srgb,var(--q) 78%,#1a1830);box-shadow:0 0 10px color-mix(in srgb,var(--q) 45%,transparent)}
+.custom-styles .js-gear.js-gear.js-gear .js-gt{grid-column:2 / span 2;grid-row:2;font-size:12.5px;line-height:1.4;letter-spacing:.03em;color:var(--fm-ink2,#b3ad9f)}
+.custom-styles .js-gear.js-gear.js-gear .js-gd{display:grid;gap:3px;margin-top:10px;padding-top:9px;border-top:1px dashed color-mix(in srgb,var(--q) 34%,transparent)}
+.custom-styles .js-gear.js-gear.js-gear .js-gl{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:10px;align-items:baseline;font-family:var(--fm-serif,serif);font-size:14.5px;line-height:1.75;color:var(--fm-ink,#ebe5d6)}
+.custom-styles .js-gear.js-gear.js-gear .js-gl::before{content:"数值";justify-self:start;padding:0 7px;border-radius:5px;font:800 10.5px/1.9 ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;color:color-mix(in srgb,var(--q) 62%,var(--fm-ink,#ebe5d6));
+  background:color-mix(in srgb,var(--q) 13%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--q) 40%,transparent)}
+.custom-styles .js-gear.js-gear.js-gear .js-gl:nth-of-type(2)::before{content:"特效"}
+.custom-styles .js-gear.js-gear.js-gear .js-gl:nth-of-type(3)::before{content:"界限"}
+.custom-styles .js-gear.js-gear.js-gear .js-gl:nth-of-type(4)::before{content:"来历"}
+.custom-styles .js-gear.js-gear.js-gear .js-gl:nth-of-type(n+5)::before{content:"另记"}
+.custom-styles .js-gear.js-gear.js-gear .js-gl[data-k]::before{content:attr(data-k)}
+.custom-styles .js-gear.js-gear.js-gear .js-ge{display:none}
+@media (prefers-reduced-motion:reduce){.custom-styles .js-box.js-box.js-box,.custom-styles .js-box.js-box.js-box *,.custom-styles .js-box.js-box.js-box *::after,.custom-styles .js-gear.js-gear.js-gear{animation:none!important}}
+/* 手机：题头矮一点，一格一行 */
+@media (max-width:640px){
+.custom-styles .js-box.js-box.js-box{margin:22px 0 12px;border-radius:12px}
+.custom-styles .js-box.js-box.js-box .js-head{min-height:92px;padding:13px 118px 12px 16px}
+.custom-styles .js-box.js-box.js-box .js-head::before{right:-26px;width:168px;height:168px}
+.custom-styles .js-box.js-box.js-box .js-head b.js-hk{font-size:20px!important;letter-spacing:.22em}
+.custom-styles .js-box.js-box.js-box .js-head b.js-hk::after{font-size:8.5px;letter-spacing:.36em}
+.custom-styles .js-box.js-box.js-box .js-ht{font-size:13.5px}
+.custom-styles .js-box.js-box.js-box .js-hc{font-size:11.5px}
+.custom-styles .js-box.js-box.js-box .js-p.jg-w{grid-template-columns:40px minmax(0,1fr);column-gap:10px;padding:12px 14px 12px 12px}
+.custom-styles .js-box.js-box.js-box .js-p .jg-av{width:40px;height:40px}
+.custom-styles .js-box.js-box.js-box .js-p.jg-w b.js-n{font-size:14.5px!important}
+.custom-styles .js-box.js-box.js-box .js-bar{flex-basis:90px}
+.custom-styles .js-box.js-box.js-box .js-to{font-size:21px}
+.custom-styles .js-box.js-box.js-box :is(.js-loot,.js-loss){grid-template-columns:minmax(0,1fr);gap:7px;padding:36px 14px 13px}
+.custom-styles .js-box.js-box.js-box :is(.js-loot,.js-loss)::before{left:42px}
+.custom-styles .js-box.js-box.js-box :is(.js-loot,.js-loss)::after{left:14px}
+.custom-styles .js-box.js-box.js-box .js-xp .js-why{flex:1 1 120px}
+.custom-styles .js-box.js-box.js-box .js-m{padding:8px 14px}
+.custom-styles .js-gear.js-gear.js-gear{padding:11px 13px 11px 12px}
+.custom-styles .js-gear.js-gear.js-gear .js-gh{grid-template-columns:42px minmax(0,1fr) auto;column-gap:10px}
+.custom-styles .js-gear.js-gear.js-gear .js-pad{width:42px;height:42px}
+.custom-styles .js-gear.js-gear.js-gear .js-pad .sz-ic{width:34px;height:34px}
+.custom-styles .js-gear.js-gear.js-gear b.js-gn{font-size:15.5px!important}
+.custom-styles .js-gear.js-gear.js-gear .js-gl{grid-template-columns:42px minmax(0,1fr);column-gap:8px;font-size:13.5px}
+}
