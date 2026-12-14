@@ -1,0 +1,33 @@
+{
+ "maze_pre": {
+  "book": "maze",
+  "from": 2,
+  "to": 1000,
+  "file": "tree/maze_pre.html"
+ },
+ "bronze": {
+  "book": "bronze",
+  "from": 2,
+  "to": 947,
+  "file": "tree/bronze.html"
+ },
+ "strife": {
+  "book": "strife",
+  "from": 2,
+  "to": 11034,
+  "file": "tree/strife.html"
+ },
+ "moon": {
+  "book": "moon",
+  "from": 1,
+  "to": 10081,
+  "file": "tree/moon.html"
+ },
+ "moon_s1": {
+  "book": "strife",
+  "from": 1,
+  "to": 1,
+  "off": 10080,
+  "file": "tree/moon.html"
+ }
+}
